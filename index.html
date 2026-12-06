@@ -109,6 +109,13 @@
       padding: 1px 2px;
       cursor: pointer;
     }
+    .hl-signals {
+      background-color: #FFE4E6;
+      border-bottom: 2px solid #E11D48;
+      border-radius: 3px;
+      padding: 1px 2px;
+      cursor: pointer;
+    }
     .bracket-tag {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.8em;
@@ -317,7 +324,7 @@
           <div class="flex items-center gap-3">
             <span>Grade: <strong id="statGrade" class="text-[#14191F]">—</strong></span>
             <span>Avg sentence: <strong id="statAvgSent" class="text-[#14191F]">—</strong></span>
-            <span>Variety: <strong id="statVariety" class="text-[#14191F]">—</strong></span>
+            <span>Burstiness: <strong id="statVariety" class="text-[#14191F]">—</strong></span>
           </div>
           <div class="flex items-center gap-3">
             <span id="saveStatus" class="text-[11px] font-medium text-emerald-700">Auto-saved locally</span>
@@ -390,16 +397,17 @@
             <div class="text-[11px] text-stone-500 truncate">Contractions</div>
             <div id="cntContraction" class="text-lg font-bold text-lime-700 mt-0.5">0</div>
           </button>
+          <button data-filter="signals" type="button" class="metric-tile col-span-1 text-left p-2 rounded-lg border border-rose-200 bg-rose-50/40 hover:border-rose-500 transition">
+            <div class="text-[10px] text-rose-800 font-medium truncate">Detector Signals</div>
+            <div id="cntSignals" class="text-base font-bold text-rose-700">0</div>
+          </button>
           <button data-filter="copyedit" type="button" class="metric-tile col-span-1 text-left p-2 rounded-lg border border-[#E5E3DC] hover:border-yellow-500 transition">
             <div class="text-[10px] text-stone-500 truncate">Copyedit</div>
             <div id="cntCopyedit" class="text-base font-bold text-yellow-700">0</div>
           </button>
-          <button data-filter="audit" type="button" class="metric-tile col-span-2 text-left p-2 rounded-lg border border-emerald-200 bg-emerald-50/40 hover:border-emerald-500 transition flex items-center justify-between">
-            <div>
-              <div class="text-[10px] text-emerald-800 font-medium">AI Line-Editor Notes</div>
-              <div id="cntAudit" class="text-base font-bold text-emerald-700">0</div>
-            </div>
-            <span class="text-[10px] font-semibold text-emerald-800 bg-white border border-emerald-200 px-2 py-0.5 rounded-full">Manual Edit</span>
+          <button data-filter="audit" type="button" class="metric-tile col-span-1 text-left p-2 rounded-lg border border-emerald-200 bg-emerald-50/40 hover:border-emerald-500 transition">
+            <div class="text-[10px] text-emerald-800 font-medium truncate">AI Line-Editor Notes</div>
+            <div id="cntAudit" class="text-base font-bold text-emerald-700">0</div>
           </button>
           <button data-filter="all" type="button" class="metric-tile col-span-3 flex items-center justify-between px-3 py-1.5 rounded-lg border border-[#E5E3DC] hover:border-stone-400 transition bg-stone-50 text-xs">
             <span class="font-medium text-stone-600">Total Flags (Show All)</span>
@@ -669,7 +677,19 @@ Feeling better by morning does not prove a medicine cured you. Asking one extra 
         { pattern: /\brobust\b/gi, fix: 'strong', why: 'Overused in AI medical summaries.' },
         { pattern: /\bcrucial\b/gi, fix: 'key', why: 'Dramatic AI buzzword; use a plainer word.' },
         { pattern: /\belevate(s|d|ing)?\b/gi, fix: 'raise', why: 'Overused AI buzzword; use a concrete verb.' },
-        { pattern: /\bnuanced\b/gi, fix: 'subtle', why: 'AI favorite adjective; show the nuance instead of naming it.' }
+        { pattern: /\bnuanced\b/gi, fix: 'subtle', why: 'AI favorite adjective; show the nuance instead of naming it.' },
+        { pattern: /\bserves as a\b/gi, fix: 'acts as a', why: 'High-frequency LLM discourse marker.' },
+        { pattern: /\bplays a (?:crucial|vital|pivotal|key) role\b/gi, fix: 'matters directly', why: 'Classic AI stylometry phrase; use a sharper verb.' },
+        { pattern: /\ba stark reminder\b/gi, fix: 'a clear warning', why: 'High-probability AI framing.' },
+        { pattern: /\bsheds light on\b/gi, fix: 'shows', why: 'Overused LLM metaphor.' },
+        { pattern: /\bat its core,?\s*/gi, fix: '', why: 'High-frequency AI filler transition.' },
+        { pattern: /\bhighlights the importance of\b/gi, fix: 'shows why', why: 'Stiff AI academic phrasing.' },
+        { pattern: /\bin an era of\b/gi, fix: 'today, with', why: 'Classic AI essay opener.' },
+        { pattern: /\bpaves the way for\b/gi, fix: 'leads to', why: 'Overused AI metaphor.' },
+        { pattern: /\bdouble-edged sword\b/gi, fix: 'trade-off', why: 'AI cliché metaphor.' },
+        { pattern: /\bcannot be overstated\b/gi, fix: 'is hard to ignore', why: 'High-probability LLM emphasis cliché.' },
+        { pattern: /\bnot only [^.\n]{3,60} but also\b/gi, fix: null, why: 'Classic symmetrical "not only... but also" LLM structure. Rewrite cleanly in your own words.' },
+        { pattern: /\b(utilization|implementation|mitigation|facilitation|optimization)\b/gi, fix: null, why: 'Abstract nominalization—AI loves "-tion" nouns. Swap for a direct action verb.' }
       ];
 
       const FILLER_SMOOTHING = [
@@ -1028,6 +1048,68 @@ Feeling better by morning does not prove a medicine cured you. Asking one extra 
           });
         }
 
+        // 14. Detector-Signal Pack: Passive Voice, Repetitive Openers, Paragraph Symmetry
+        const passiveRx = /\b(?:is|are|was|were|been)\s+(?:routinely\s+|often\s+|commonly\s+)?(?:caused|linked|prescribed|shown|seen|used|given|considered|viewed|known|found|associated)\s+(?:by|to|as|for)\b/gi;
+        while ((m = passiveRx.exec(text)) !== null) {
+          addFlag(
+            'signals',
+            m.index,
+            m.index + m[0].length,
+            m[0],
+            'Passive voice cluster (AI detectors weigh heavy passive phrasing). Rewrite with a concrete active subject + verb.',
+            null,
+            'Passive Voice'
+          );
+        }
+
+        // Repetitive consecutive sentence openers (same first word twice in a row inside a paragraph)
+        const openerParaRx = /[^\n]+/g;
+        while ((pm = openerParaRx.exec(text)) !== null) {
+          const para = pm[0];
+          const sentMatches = [...para.matchAll(/[^.!?]+[.!?]+/g)];
+          for (let i = 1; i < sentMatches.length; i++) {
+            const w1 = (sentMatches[i - 1][0].trim().match(/^[A-Za-z']+/) || [''])[0].toLowerCase();
+            const w2 = (sentMatches[i][0].trim().match(/^[A-Za-z']+/) || [''])[0].toLowerCase();
+            if (w1 && w1 === w2 && ['the', 'this', 'it', 'they', 'because', 'while', 'when', 'in', 'for', 'even'].includes(w1)) {
+              const sStart = pm.index + sentMatches[i].index;
+              const sText = sentMatches[i][0].trim();
+              addFlag(
+                'signals',
+                sStart,
+                sStart + sentMatches[i][0].length,
+                sText,
+                `Repetitive sentence opener ("${w2}" used twice in a row). Vary how this sentence starts to break AI predictability.`,
+                null,
+                'Repeat Opener'
+              );
+            }
+          }
+        }
+
+        // Paragraph Symmetry Detector (3+ consecutive body paragraphs with nearly identical word counts)
+        const bodyParas = [];
+        const pSymRx = /[^\n]+/g;
+        while ((pm = pSymRx.exec(text)) !== null) {
+          const wc = pm[0].trim().split(/\s+/).filter(Boolean).length;
+          if (wc >= 20) bodyParas.push({ start: pm.index, end: pm.index + pm[0].length, text: pm[0], wc });
+        }
+        for (let i = 2; i < bodyParas.length; i++) {
+          const a = bodyParas[i - 2].wc, b = bodyParas[i - 1].wc, c = bodyParas[i].wc;
+          if (Math.max(a, b, c) - Math.min(a, b, c) <= 18) {
+            const p = bodyParas[i];
+            addFlag(
+              'signals',
+              p.start,
+              p.end,
+              p.text,
+              `Paragraph symmetry (${a}, ${b}, ${c} words in a row). AI detectors flag uniform blocks—add a punchy 1-line paragraph or split this block.`,
+              null,
+              'Para Symmetry'
+            );
+            i += 2; // avoid spamming every subsequent paragraph in the same run
+          }
+        }
+
         // Sort flags by position
         flags.sort((a, b) => a.start - b.start);
 
@@ -1050,7 +1132,8 @@ Feeling better by morning does not prove a medicine cured you. Asking one extra 
           const mean = sentLengths.reduce((a, b) => a + b, 0) / sentLengths.length;
           const variance = sentLengths.reduce((a, l) => a + Math.pow(l - mean, 2), 0) / sentLengths.length;
           const sd = Math.sqrt(variance);
-          varietyLabel = sd >= 7 ? 'Natural' : sd >= 4.5 ? 'Moderate' : 'Uniform';
+          const cv = mean > 0 ? sd / mean : 0;
+          varietyLabel = cv >= 0.45 ? `${cv.toFixed(2)} (Human)` : cv >= 0.32 ? `${cv.toFixed(2)} (Moderate)` : `${cv.toFixed(2)} (AI-Flat)`;
         }
 
         // Counts by category
@@ -1065,7 +1148,8 @@ Feeling better by morning does not prove a medicine cured you. Asking one extra 
           rhythm: flags.filter(f => f.type === 'rhythm').length,
           contraction: flags.filter(f => f.type === 'contraction').length,
           copyedit: flags.filter(f => f.type === 'copyedit').length,
-          audit: flags.filter(f => f.type === 'audit').length
+          audit: flags.filter(f => f.type === 'audit').length,
+          signals: flags.filter(f => f.type === 'signals').length
         };
 
         // Human Voice Score (0-100)
@@ -1080,6 +1164,7 @@ Feeling better by morning does not prove a medicine cured you. Asking one extra 
         penalty += counts.structure * 4;
         penalty += counts.rhythm * 2.5;
         penalty += Math.min(8, counts.contraction * 1);
+        penalty += Math.min(12, counts.signals * 2.5);
         if (varietyLabel === 'Uniform') penalty += 5;
 
         // Audience fit penalty
@@ -1210,7 +1295,8 @@ Feeling better by morning does not prove a medicine cured you. Asking one extra 
             rhythm: 'Rhythm / Dense Para',
             contraction: 'Contractions',
             copyedit: 'Copyedit Hygiene',
-            audit: 'AI Line-Editor Notes'
+            audit: 'AI Line-Editor Notes',
+            signals: 'Detector Signals'
           };
           document.getElementById('activeFilterName').textContent = names[state.filter] || state.filter;
         } else {
@@ -1240,7 +1326,8 @@ Feeling better by morning does not prove a medicine cured you. Asking one extra 
           rhythm: 'bg-purple-100 text-purple-900',
           contraction: 'bg-lime-100 text-lime-900',
           copyedit: 'bg-yellow-100 text-yellow-900',
-          audit: 'bg-emerald-100 text-emerald-900'
+          audit: 'bg-emerald-100 text-emerald-900',
+          signals: 'bg-rose-100 text-rose-900'
         };
 
         flagsList.innerHTML = filtered.map(f => {
@@ -1339,6 +1426,7 @@ Feeling better by morning does not prove a medicine cured you. Asking one extra 
         document.getElementById('cntContraction').textContent = res.counts.contraction;
         document.getElementById('cntCopyedit').textContent = res.counts.copyedit;
         document.getElementById('cntAudit').textContent = res.counts.audit;
+        document.getElementById('cntSignals').textContent = res.counts.signals;
         document.getElementById('humanEditsBadge').textContent = `Human edits: ${state.humanEdits}`;
         document.getElementById('cntTotal').textContent = res.flags.length;
 
