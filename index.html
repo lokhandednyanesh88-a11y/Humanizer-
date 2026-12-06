@@ -183,6 +183,11 @@
           <span>Gemini Rewrite</span>
         </button>
 
+        <button id="btnSyncModal" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[#E5E3DC] bg-white hover:bg-stone-50 text-[#14191F] transition" title="Sync across phone and iPad via Private GitHub Gist">
+          <svg class="w-3.5 h-3.5 text-teal-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          <span id="syncBtnLabel" class="hidden sm:inline">Cloud Sync</span>
+        </button>
+
         <button id="btnCopyExport" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[#E5E3DC] bg-white hover:bg-stone-50 text-[#14191F] transition">
           <svg class="w-3.5 h-3.5 text-stone-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           <span class="hidden sm:inline">Copy</span>
@@ -521,6 +526,40 @@
     </div>
   </div>
 
+  <!-- Private GitHub Gist Cloud Sync Modal -->
+  <div id="syncModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-[#E5E3DC] rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-semibold text-[#14191F]">Phone &amp; iPad Cloud Sync</h2>
+        <button id="btnCloseSync" type="button" class="p-1 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="text-xs text-stone-600 leading-relaxed">
+        Syncs your draft, baseline, and Pocket 5 checklist across your phone and iPad using a <strong>private (secret) GitHub Gist</strong> on your own account. Leave Gist ID blank on your first device to create one automatically.
+      </p>
+      <div class="space-y-1.5">
+        <label for="ghTokenInput" class="block text-xs font-medium text-[#14191F]">GitHub Token (classic token with <code>gist</code> scope)</label>
+        <input id="ghTokenInput" type="password" placeholder="ghp_..." class="w-full px-3 py-2 text-xs rounded-lg border border-[#E5E3DC] focus:border-teal-600 focus:outline-none" />
+      </div>
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <label for="ghGistIdInput" class="block text-xs font-medium text-[#14191F]">Sync Gist ID <span class="text-stone-400 font-normal">(blank = create new)</span></label>
+          <button id="btnCopyGistId" type="button" class="text-[11px] font-medium text-teal-700 hover:underline">Copy ID</button>
+        </div>
+        <input id="ghGistIdInput" type="text" placeholder="Auto-filled after first sync..." class="w-full px-3 py-2 text-xs rounded-lg border border-[#E5E3DC] focus:border-teal-600 focus:outline-none font-mono" />
+      </div>
+      <div id="syncModalStatus" class="hidden text-xs rounded-lg px-3 py-2"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <button id="btnDisconnectSync" type="button" class="text-xs font-medium text-red-600 hover:underline">Disconnect</button>
+        <div class="flex items-center gap-2">
+          <button id="btnPullCloud" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E5E3DC] bg-white hover:bg-stone-50 text-[#14191F] transition">Pull Latest</button>
+          <button id="btnPushCloud" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 hover:bg-teal-800 text-white transition">Save &amp; Sync</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-4 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-[#14191F] text-white text-xs font-medium px-3.5 py-2.5 rounded-lg shadow-lg"></div>
 
@@ -704,7 +743,7 @@ Feeling better by morning does not prove a medicine cured you. Asking one extra 
       };
 
       // Load saved draft, baseline, checklist, audience & API key safely
-      function persistWorkspace() {
+      let persistWorkspace = function () {
         try {
           localStorage.setItem('mm_draft_text', state.text);
           localStorage.setItem('mm_baseline_text', state.baselineText);
@@ -2083,6 +2122,197 @@ Return ONLY valid JSON: [{"quote": "EXACT verbatim substring from the draft (15-
         if (e.target === aiModal) aiModal.classList.add('hidden');
       });
 
+      // Private GitHub Gist Cloud Sync
+      const syncState = {
+        token: '',
+        gistId: '',
+        pushTimer: null,
+        syncing: false
+      };
+
+      const syncModal = document.getElementById('syncModal');
+      const ghTokenInput = document.getElementById('ghTokenInput');
+      const ghGistIdInput = document.getElementById('ghGistIdInput');
+      const syncModalStatus = document.getElementById('syncModalStatus');
+      const syncBtnLabel = document.getElementById('syncBtnLabel');
+
+      try {
+        syncState.token = localStorage.getItem('mm_gh_token') || '';
+        syncState.gistId = localStorage.getItem('mm_gh_gist_id') || '';
+        ghTokenInput.value = syncState.token;
+        ghGistIdInput.value = syncState.gistId;
+        if (syncState.token && syncState.gistId) {
+          syncBtnLabel.textContent = 'Synced';
+        }
+      } catch (e) {}
+
+      function setSyncMsg(msg, isError) {
+        syncModalStatus.textContent = msg;
+        syncModalStatus.className = isError
+          ? 'text-xs rounded-lg px-3 py-2 bg-red-50 text-red-700 border border-red-200'
+          : 'text-xs rounded-lg px-3 py-2 bg-emerald-50 text-emerald-800 border border-emerald-200';
+      }
+
+      async function pushToGist(silent) {
+        const token = (ghTokenInput.value || syncState.token || '').trim();
+        let gistId = (ghGistIdInput.value || syncState.gistId || '').trim();
+        if (!token) {
+          if (!silent) setSyncMsg('Paste a GitHub token with "gist" scope first.', true);
+          return;
+        }
+        syncState.syncing = true;
+        const saveEl = document.getElementById('saveStatus');
+        if (saveEl) saveEl.textContent = 'Syncing to cloud...';
+
+        const payload = {
+          updatedAt: new Date().toISOString(),
+          text: state.text,
+          baselineText: state.baselineText,
+          humanEdits: state.humanEdits,
+          audience: state.audience,
+          checklist: state.checklist
+        };
+
+        const body = {
+          description: 'The Medical Margin Humanizer — Private Workspace Sync',
+          public: false,
+          files: {
+            'medical_margin_workspace.json': {
+              content: JSON.stringify(payload, null, 2)
+            }
+          }
+        };
+
+        try {
+          const url = gistId
+            ? `https://api.github.com/gists/${encodeURIComponent(gistId)}`
+            : 'https://api.github.com/gists';
+          const resp = await fetch(url, {
+            method: gistId ? 'PATCH' : 'POST',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(body)
+          });
+          const data = await resp.json();
+          if (!resp.ok) throw new Error(data?.message || 'GitHub Gist sync failed');
+
+          gistId = data.id;
+          syncState.token = token;
+          syncState.gistId = gistId;
+          ghGistIdInput.value = gistId;
+          try {
+            localStorage.setItem('mm_gh_token', token);
+            localStorage.setItem('mm_gh_gist_id', gistId);
+            localStorage.setItem('mm_last_sync', payload.updatedAt);
+          } catch (e) {}
+
+          syncBtnLabel.textContent = 'Synced';
+          if (saveEl) saveEl.textContent = 'Synced to Cloud';
+          if (!silent) {
+            setSyncMsg(`Synced! Copy Gist ID "${gistId}" to your iPad/other device to link them.`, false);
+            showToast('Workspace synced to private GitHub Gist');
+          }
+        } catch (err) {
+          if (saveEl) saveEl.textContent = 'Cloud sync failed (saved locally)';
+          if (!silent) setSyncMsg(err.message || 'Could not reach GitHub API.', true);
+        } finally {
+          syncState.syncing = false;
+        }
+      }
+
+      async function pullFromGist(silent) {
+        const token = (ghTokenInput.value || syncState.token || '').trim();
+        const gistId = (ghGistIdInput.value || syncState.gistId || '').trim();
+        if (!token || !gistId) {
+          if (!silent) setSyncMsg('Enter both your GitHub Token and Sync Gist ID to pull.', true);
+          return;
+        }
+        try {
+          const resp = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Accept': 'application/vnd.github+json'
+            }
+          });
+          const data = await resp.json();
+          if (!resp.ok) throw new Error(data?.message || 'Could not load Gist');
+          const fileObj = data?.files?.['medical_margin_workspace.json'];
+          if (!fileObj || !fileObj.content) throw new Error('Workspace file not found in this Gist.');
+
+          const parsed = JSON.parse(fileObj.content);
+          syncState.token = token;
+          syncState.gistId = gistId;
+          try {
+            localStorage.setItem('mm_gh_token', token);
+            localStorage.setItem('mm_gh_gist_id', gistId);
+          } catch (e) {}
+
+          if (typeof parsed.text === 'string') {
+            state.text = parsed.text;
+            draftInput.value = parsed.text;
+          }
+          if (typeof parsed.baselineText === 'string') state.baselineText = parsed.baselineText;
+          if (typeof parsed.humanEdits === 'number') state.humanEdits = parsed.humanEdits;
+          if (parsed.audience) state.audience = parsed.audience;
+          if (parsed.checklist && typeof parsed.checklist === 'object') {
+            state.checklist = parsed.checklist;
+            try { localStorage.setItem('mm_pocket5_checklist', JSON.stringify(state.checklist)); } catch (e) {}
+          }
+
+          syncBtnLabel.textContent = 'Synced';
+          updateAll();
+          const saveEl = document.getElementById('saveStatus');
+          if (saveEl) saveEl.textContent = 'Synced to Cloud';
+          if (!silent) {
+            setSyncMsg('Pulled latest workspace from cloud!', false);
+            syncModal.classList.add('hidden');
+            showToast('Loaded latest synced draft');
+          }
+        } catch (err) {
+          if (!silent) setSyncMsg(err.message || 'Pull failed.', true);
+        }
+      }
+
+      // Hook debounced auto-push into persistWorkspace when connected
+      const _origPersist = persistWorkspace;
+      persistWorkspace = function () {
+        _origPersist();
+        if (syncState.token && syncState.gistId && !syncState.syncing) {
+          clearTimeout(syncState.pushTimer);
+          syncState.pushTimer = setTimeout(() => pushToGist(true), 2500);
+        }
+      };
+
+      document.getElementById('btnSyncModal').addEventListener('click', () => {
+        syncModalStatus.classList.add('hidden');
+        syncModal.classList.remove('hidden');
+      });
+      document.getElementById('btnCloseSync').addEventListener('click', () => syncModal.classList.add('hidden'));
+      syncModal.addEventListener('click', (e) => { if (e.target === syncModal) syncModal.classList.add('hidden'); });
+      document.getElementById('btnPushCloud').addEventListener('click', () => pushToGist(false));
+      document.getElementById('btnPullCloud').addEventListener('click', () => pullFromGist(false));
+      document.getElementById('btnCopyGistId').addEventListener('click', () => {
+        const val = ghGistIdInput.value.trim();
+        if (!val) { showToast('No Gist ID yet — click Save & Sync first'); return; }
+        copyText(val);
+        showToast('Copied Sync Gist ID');
+      });
+      document.getElementById('btnDisconnectSync').addEventListener('click', () => {
+        syncState.token = '';
+        syncState.gistId = '';
+        ghTokenInput.value = '';
+        ghGistIdInput.value = '';
+        syncBtnLabel.textContent = 'Cloud Sync';
+        try {
+          localStorage.removeItem('mm_gh_token');
+          localStorage.removeItem('mm_gh_gist_id');
+        } catch (e) {}
+        setSyncMsg('Disconnected from cloud sync (local auto-save still active).', false);
+      });
+
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
           try { navigator.serviceWorker.register('./sw.js'); } catch (e) {}
@@ -2091,6 +2321,10 @@ Return ONLY valid JSON: [{"quote": "EXACT verbatim substring from the draft (15-
       // Initialize
       draftInput.value = state.text;
       updateAll();
+      // Auto-pull latest synced draft when opening on a connected device
+      if (syncState.token && syncState.gistId) {
+        pullFromGist(true);
+      }
     })();
   </script>
 </body>
