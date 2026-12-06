@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Medical Margin — Editorial Humanizer</title>
+  <meta name="theme-color" content="#14191F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Medical Margin" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314191F'/%3E%3Cline x1='10' y1='6' x2='10' y2='26' stroke='%232DD4BF' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M14 16H17.5L19.5 11.5L22 20.5L24 16H26' stroke='%23FAFAF7' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --paper: #FAFAF7;
+      --ink: #14191F;
+      --muted: #5B6470;
+      --accent: #0F766E;
+      --accent-soft: #CCFBF1;
+      --border: #E5E3DC;
+    }
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .editorial-font {
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+    .hl-antithesis {
+      background-color: #FEF3C7;
+      border-bottom: 2px solid #D97706;
+      border-radius: 3px;
+      padding: 1px 2px;
+      cursor: pointer;
+    }
+    .hl-jargon {
+      background-color: #FEE2E2;
+      border-bottom: 2px solid #DC2626;
+      border-radius: 3px;
+      padding: 1px 2px;
+      cursor: pointer;
+    }
+    .hl-filler {
+      background-color: #E0E7FF;
+      border-bottom: 2px solid #4F46E5;
+      border-radius: 3px;
+      padding: 1px 2px;
+      cursor: pointer;
+    }
+    .hl-transition {
+      background-color: #FCE7F3;
+      border-bottom: 2px solid #DB2777;
+      border-radius: 3px;
+      padding: 1px 2px;
+      cursor: pointer;
+    }
+    .hl-emdash {
+      background-color: #CCFBF1;
+      border-bottom: 2px solid #0F766E;
+      border-radius: 3px;
+      padding: 0 3px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hl-statpile {
+      background-color: #E0F2FE;
+      border-bottom: 2px solid #0284C7;
+      border-radius: 3px;
+      padding: 1px 2px;
+      cursor: pointer;
+    }
+    .hl-structure {
+      background-color: #FFEDD5;
+      border-bottom: 2px solid #EA580C;
+      border-radius: 3px;
+      padding: 1px 2px;
+      cursor: pointer;
+    }
+    .hl-rhythm {
+      background-color: #F3E8FF;
+      border-bottom: 2px solid #9333EA;
+      border-radius: 3px;
+      padding: 1px 2px;
+      cursor: pointer;
+    }
+    .hl-contraction {
+      background-color: #ECFCCB;
+      border-bottom: 2px solid #65A30D;
+      border-radius: 3px;
+      padding: 1px 2px;
+      cursor: pointer;
+    }
+    .hl-copyedit {
+      background-color: #FEF9C3;
+      border-bottom: 2px dashed #CA8A04;
+      border-radius: 3px;
+      padding: 1px 2px;
+      cursor: pointer;
+    }
+    .hl-audit {
+      background-color: #D1FAE5;
+      border-bottom: 2px solid #059669;
+      border-radius: 3px;
+      padding: 1px 2px;
+      cursor: pointer;
+    }
+    .bracket-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8em;
+      font-weight: 700;
+      color: #0F766E;
+      user-select: none;
+    }
+    .hl-active {
+      outline: 2px solid #14191F;
+      outline-offset: 1px;
+    }
+    .diff-del {
+      background-color: #FEE2E2;
+      color: #991B1B;
+      text-decoration: line-through;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+    .diff-add {
+      background-color: #D1FAE5;
+      color: #065F46;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+    textarea:focus {
+      outline: none;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D1D5DB;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-[#FAFAF7]/95 backdrop-blur border-b border-[#E5E3DC]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Minimalist Medical Margin Logo: Vertical margin line + clinical cross/pulse mark -->
+        <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="6" fill="#14191F"/>
+          <line x1="10" y1="7" x2="10" y2="25" stroke="#2DD4BF" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M14 16H17.5L19.5 11.5L22 20.5L24 16H26" stroke="#FAFAF7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-semibold tracking-tight text-sm sm:text-base text-[#14191F] truncate">The Medical Margin</span>
+            <span class="hidden sm:inline-block text-[11px] font-medium px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">Humanizer</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btnReadAloud" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[#E5E3DC] bg-white hover:bg-stone-50 text-[#14191F] transition" title="Pocket 5 Read-Aloud Check">
+          <svg class="w-3.5 h-3.5 text-teal-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span id="readAloudLabel" class="hidden sm:inline">Read Aloud</span>
+        </button>
+
+        <button id="btnAutoHumanize" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 hover:bg-teal-800 text-white shadow-sm transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg>
+          <span>Clean AI Tells</span>
+        </button>
+
+        <button id="btnAiModal" type="button" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[#E5E3DC] bg-white hover:bg-stone-50 text-[#14191F] transition" title="Optional Gemini API Deep Rewrite">
+          <svg class="w-3.5 h-3.5 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          <span>Gemini Rewrite</span>
+        </button>
+
+        <button id="btnCopyExport" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[#E5E3DC] bg-white hover:bg-stone-50 text-[#14191F] transition">
+          <svg class="w-3.5 h-3.5 text-stone-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="hidden sm:inline">Copy</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- Left Column: Editor / X-Ray / Diff (7 cols on desktop) -->
+    <section class="lg:col-span-7 flex flex-col gap-3 min-w-0">
+
+      <!-- Toolbar Row -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-[#E5E3DC] rounded-xl p-2">
+        <!-- View Switcher -->
+        <div class="inline-flex bg-stone-100 p-0.5 rounded-lg" role="tablist">
+          <button id="tabWrite" type="button" role="tab" aria-selected="true" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-[#14191F] shadow-sm transition">Write</button>
+          <button id="tabXray" type="button" role="tab" aria-selected="false" class="px-3 py-1.5 rounded-md text-xs font-medium text-stone-600 hover:text-[#14191F] transition">X-Ray Highlights</button>
+          <button id="tabDiff" type="button" role="tab" aria-selected="false" class="px-3 py-1.5 rounded-md text-xs font-medium text-stone-600 hover:text-[#14191F] transition">Diff View</button>
+        </div>
+
+        <!-- Draft Controls -->
+        <div class="flex items-center gap-1.5">
+          <button id="btnUndo" type="button" disabled class="px-2.5 py-1.5 rounded-md text-xs font-medium text-stone-500 hover:bg-stone-100 disabled:opacity-40 disabled:pointer-events-none transition" title="Undo last cleanup">Undo</button>
+          <label class="px-2.5 py-1.5 rounded-md text-xs font-medium text-stone-600 hover:bg-stone-100 cursor-pointer transition">
+            Upload
+            <input id="fileUpload" type="file" accept=".txt,.md" class="hidden" />
+          </label>
+          <button id="btnLoadSample" type="button" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-teal-700 hover:bg-teal-50 transition">Sample Draft</button>
+          <button id="btnClear" type="button" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-stone-500 hover:text-red-600 hover:bg-red-50 transition">Clear</button>
+        </div>
+      </div>
+
+      <!-- Audience Target Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-white border border-[#E5E3DC] rounded-xl text-xs">
+        <div class="flex items-center gap-2">
+          <span class="font-medium text-stone-500">Audience target:</span>
+          <div class="inline-flex gap-1">
+            <button data-audience="balanced" type="button" class="audience-btn px-2.5 py-1 rounded-full font-semibold bg-teal-700 text-white transition">Public + Doctors</button>
+            <button data-audience="public" type="button" class="audience-btn px-2.5 py-1 rounded-full font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition">General Public</button>
+            <button data-audience="clinical" type="button" class="audience-btn px-2.5 py-1 rounded-full font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition">Clinician-Heavy</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 text-stone-500">
+          <span id="statWords">0 words</span>
+          <span>&middot;</span>
+          <span id="statReadTime">0 min read</span>
+        </div>
+      </div>
+
+      <!-- Editor Panel -->
+      <div class="bg-white border border-[#E5E3DC] rounded-xl shadow-sm overflow-hidden flex flex-col">
+        <!-- Paced Read-Aloud Bar (works with or without browser speechSynthesis) -->
+        <div id="readAloudBar" class="hidden px-4 py-3 bg-teal-50/80 border-b border-teal-200 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-900">
+                <span class="w-2 h-2 rounded-full bg-teal-600 animate-pulse"></span>
+                Read-Aloud Cadence Pass
+              </span>
+              <span id="raModeBadge" class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white text-teal-800 border border-teal-200">Paced Teleprompter</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs">
+              <button id="raPrev" type="button" class="px-2 py-1 rounded-md bg-white border border-teal-200 text-teal-900 hover:bg-teal-100 transition">Prev</button>
+              <button id="raPlayPause" type="button" class="px-2.5 py-1 rounded-md bg-teal-700 text-white font-semibold hover:bg-teal-800 transition">Pause</button>
+              <button id="raNext" type="button" class="px-2 py-1 rounded-md bg-white border border-teal-200 text-teal-900 hover:bg-teal-100 transition">Next</button>
+              <select id="raSpeed" class="px-1.5 py-1 rounded-md bg-white border border-teal-200 text-teal-900 text-xs">
+                <option value="0.85">0.85x</option>
+                <option value="1" selected>1.0x</option>
+                <option value="1.2">1.2x</option>
+              </select>
+              <button id="raClose" type="button" class="px-2 py-1 rounded-md text-teal-800 hover:bg-teal-100 transition">Close</button>
+            </div>
+          </div>
+          <div id="raSentenceBox" class="editorial-font text-base sm:text-lg leading-relaxed text-[#14191F] bg-white border border-teal-200 rounded-lg px-4 py-3 shadow-xs"></div>
+          <div class="flex items-center justify-between text-[11px] text-teal-800">
+            <span id="raProgress">Sentence 1 of 1</span>
+            <span id="raHint">Read this line out loud—if you stumble, tighten it in Write mode.</span>
+          </div>
+        </div>
+
+        <!-- Write Mode -->
+        <div id="panelWrite" class="p-4 sm:p-6">
+          <textarea
+            id="draftInput"
+            rows="22"
+            placeholder="Paste your Medical Margin draft here..."
+            class="w-full resize-y editorial-font text-[15px] sm:text-base leading-relaxed text-[#14191F] placeholder-stone-400 bg-transparent"
+          ></textarea>
+        </div>
+
+        <!-- X-Ray Highlight Mode -->
+        <div id="panelXray" class="hidden p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#E5E3DC] text-[11px] font-medium">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-stone-500">Click any [[ bracketed ]] part to rewrite it yourself:</span>
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">Not X. It's Y.</span>
+              <span class="px-2 py-0.5 rounded bg-orange-100 text-orange-900 border border-orange-300">Warm-Up / Hedge</span>
+              <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-900 border border-purple-300">Rhythm / Rule of 3</span>
+              <span class="px-2 py-0.5 rounded bg-lime-100 text-lime-900 border border-lime-300">Contraction</span>
+              <span class="px-2 py-0.5 rounded bg-red-100 text-red-900 border border-red-300">Cliché</span>
+              <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300">Stat Pile</span>
+            </div>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 cursor-pointer shrink-0">
+              <input id="chkBrackets" type="checkbox" checked class="w-3.5 h-3.5 accent-teal-700 rounded" />
+              <span>Show [[ Brackets ]]</span>
+            </label>
+          </div>
+          <div id="xrayContent" class="editorial-font text-[15px] sm:text-base leading-relaxed text-[#14191F] space-y-4 max-h-[620px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Diff Mode -->
+        <div id="panelDiff" class="hidden p-4 sm:p-6">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#E5E3DC]">
+            <div class="text-xs text-stone-600">
+              Comparing against snapshot before your last cleanup pass.
+            </div>
+            <button id="btnResetSnapshot" type="button" class="text-xs font-medium text-teal-700 hover:underline">Set Current as Baseline</button>
+          </div>
+          <div id="diffContent" class="editorial-font text-[15px] sm:text-base leading-relaxed text-[#14191F] space-y-4 max-h-[620px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Bottom Bar inside Editor Card -->
+        <div class="px-4 py-2.5 bg-stone-50 border-t border-[#E5E3DC] flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
+          <div class="flex items-center gap-3">
+            <span>Grade: <strong id="statGrade" class="text-[#14191F]">—</strong></span>
+            <span>Avg sentence: <strong id="statAvgSent" class="text-[#14191F]">—</strong></span>
+            <span>Variety: <strong id="statVariety" class="text-[#14191F]">—</strong></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="saveStatus" class="text-[11px] font-medium text-emerald-700">Auto-saved locally</span>
+            <button id="btnDownloadMd" type="button" class="text-xs font-medium text-teal-700 hover:text-teal-900 transition">Download .md</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Scoreboard, Detections & Pocket 5 Checklist (5 cols on desktop) -->
+    <aside class="lg:col-span-5 flex flex-col gap-4 min-w-0">
+
+      <!-- Human Score & Quick Metrics Card -->
+      <div class="bg-white border border-[#E5E3DC] rounded-xl p-4 sm:p-5 shadow-sm">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-stone-500">Human Voice Score</div>
+            <div class="flex flex-wrap items-baseline gap-2 mt-1">
+              <span id="humanScoreValue" class="text-3xl font-bold tracking-tight text-[#14191F]">—</span>
+              <span id="humanScoreLabel" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800">—</span>
+              <span id="humanEditsBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Human edits: 0</span>
+            </div>
+            <p id="audienceFeedback" class="text-xs text-stone-600 mt-1.5 leading-snug"></p>
+          </div>
+          <!-- Circular Gauge SVG -->
+          <div class="relative w-16 h-16 shrink-0">
+            <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="26" fill="none" stroke="#E5E3DC" stroke-width="6"></circle>
+              <circle id="scoreRing" cx="32" cy="32" r="26" fill="none" stroke="#0F766E" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36" class="transition-all duration-500"></circle>
+            </svg>
+            <div id="scoreRingPct" class="absolute inset-0 flex items-center justify-center text-xs font-bold text-[#14191F]">0%</div>
+          </div>
+        </div>
+
+        <!-- 6-Rule Mini Counters -->
+        <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-[#E5E3DC]">
+          <button data-filter="antithesis" type="button" class="metric-tile text-left p-2.5 rounded-lg border border-[#E5E3DC] hover:border-amber-400 transition">
+            <div class="text-[11px] text-stone-500 truncate">Not X. It's Y.</div>
+            <div id="cntAntithesis" class="text-lg font-bold text-amber-700 mt-0.5">0</div>
+          </button>
+          <button data-filter="jargon" type="button" class="metric-tile text-left p-2.5 rounded-lg border border-[#E5E3DC] hover:border-red-400 transition">
+            <div class="text-[11px] text-stone-500 truncate">Clichés / Jargon</div>
+            <div id="cntJargon" class="text-lg font-bold text-red-700 mt-0.5">0</div>
+          </button>
+          <button data-filter="filler" type="button" class="metric-tile text-left p-2.5 rounded-lg border border-[#E5E3DC] hover:border-indigo-400 transition">
+            <div class="text-[11px] text-stone-500 truncate">AI Fillers</div>
+            <div id="cntFiller" class="text-lg font-bold text-indigo-700 mt-0.5">0</div>
+          </button>
+          <button data-filter="transition" type="button" class="metric-tile text-left p-2.5 rounded-lg border border-[#E5E3DC] hover:border-pink-400 transition">
+            <div class="text-[11px] text-stone-500 truncate">Signposting</div>
+            <div id="cntTransition" class="text-lg font-bold text-pink-700 mt-0.5">0</div>
+          </button>
+          <button data-filter="emdash" type="button" class="metric-tile text-left p-2.5 rounded-lg border border-[#E5E3DC] hover:border-teal-400 transition">
+            <div class="text-[11px] text-stone-500 truncate">Em-Dashes (—)</div>
+            <div id="cntEmdash" class="text-lg font-bold text-teal-700 mt-0.5">0</div>
+          </button>
+          <button data-filter="statpile" type="button" class="metric-tile text-left p-2.5 rounded-lg border border-[#E5E3DC] hover:border-sky-400 transition">
+            <div class="text-[11px] text-stone-500 truncate">Stat Piles</div>
+            <div id="cntStatpile" class="text-lg font-bold text-sky-700 mt-0.5">0</div>
+          </button>
+          <button data-filter="structure" type="button" class="metric-tile text-left p-2.5 rounded-lg border border-[#E5E3DC] hover:border-orange-400 transition">
+            <div class="text-[11px] text-stone-500 truncate">Warm-Up / Hedge</div>
+            <div id="cntStructure" class="text-lg font-bold text-orange-700 mt-0.5">0</div>
+          </button>
+          <button data-filter="rhythm" type="button" class="metric-tile text-left p-2.5 rounded-lg border border-[#E5E3DC] hover:border-purple-400 transition">
+            <div class="text-[11px] text-stone-500 truncate">Rhythm / Rule of 3</div>
+            <div id="cntRhythm" class="text-lg font-bold text-purple-700 mt-0.5">0</div>
+          </button>
+          <button data-filter="contraction" type="button" class="metric-tile text-left p-2.5 rounded-lg border border-[#E5E3DC] hover:border-lime-500 transition">
+            <div class="text-[11px] text-stone-500 truncate">Contractions</div>
+            <div id="cntContraction" class="text-lg font-bold text-lime-700 mt-0.5">0</div>
+          </button>
+          <button data-filter="copyedit" type="button" class="metric-tile col-span-1 text-left p-2 rounded-lg border border-[#E5E3DC] hover:border-yellow-500 transition">
+            <div class="text-[10px] text-stone-500 truncate">Copyedit</div>
+            <div id="cntCopyedit" class="text-base font-bold text-yellow-700">0</div>
+          </button>
+          <button data-filter="audit" type="button" class="metric-tile col-span-2 text-left p-2 rounded-lg border border-emerald-200 bg-emerald-50/40 hover:border-emerald-500 transition flex items-center justify-between">
+            <div>
+              <div class="text-[10px] text-emerald-800 font-medium">AI Line-Editor Notes</div>
+              <div id="cntAudit" class="text-base font-bold text-emerald-700">0</div>
+            </div>
+            <span class="text-[10px] font-semibold text-emerald-800 bg-white border border-emerald-200 px-2 py-0.5 rounded-full">Manual Edit</span>
+          </button>
+          <button data-filter="all" type="button" class="metric-tile col-span-3 flex items-center justify-between px-3 py-1.5 rounded-lg border border-[#E5E3DC] hover:border-stone-400 transition bg-stone-50 text-xs">
+            <span class="font-medium text-stone-600">Total Flags (Show All)</span>
+            <span id="cntTotal" class="font-bold text-[#14191F]">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Panel Tabs: Flags vs Pocket 5 Checklist -->
+      <div class="bg-white border border-[#E5E3DC] rounded-xl shadow-sm overflow-hidden flex flex-col">
+        <div class="flex border-b border-[#E5E3DC] bg-stone-50/70">
+          <button id="sideTabFlags" type="button" class="flex-1 py-2.5 px-3 text-xs font-semibold text-teal-800 border-b-2 border-teal-700 bg-white transition">
+            Detected Tells (<span id="badgeFlags">0</span>)
+          </button>
+          <button id="sideTabChecklist" type="button" class="flex-1 py-2.5 px-3 text-xs font-medium text-stone-600 border-b-2 border-transparent hover:text-[#14191F] transition">
+            Pocket 5 Checklist (<span id="badgeChecklist">0/6</span>)
+          </button>
+        </div>
+
+        <!-- Flags List Panel -->
+        <div id="sidePanelFlags" class="p-3.5 space-y-2.5 max-h-[460px] overflow-y-auto">
+          <div id="activeFilterBar" class="hidden flex items-center justify-between text-xs bg-stone-100 px-2.5 py-1.5 rounded-lg">
+            <span>Filtered by: <strong id="activeFilterName">All</strong></span>
+            <button id="btnClearFilter" type="button" class="text-teal-700 font-medium hover:underline">Show all</button>
+          </div>
+          <div id="flagsList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Pocket 5 Checklist Panel -->
+        <div id="sidePanelChecklist" class="hidden p-4 space-y-3 max-h-[460px] overflow-y-auto">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-[#14191F]">Pre-Publish Verification</span>
+            <span id="checklistPct" class="font-semibold text-teal-700">0%</span>
+          </div>
+          <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
+            <div id="checklistBar" class="h-full bg-teal-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div id="checklistItems" class="space-y-2 pt-1"></div>
+        </div>
+      </div>
+
+      <!-- Quick Em-Dash & Mobile Gemini Action Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-[#E5E3DC] rounded-xl px-3.5 py-2.5 text-xs">
+        <span class="text-stone-600">Em-dash budget: <strong id="emdashStatus" class="text-teal-700">Clean (0)</strong></span>
+        <div class="flex items-center gap-2">
+          <button id="btnTrimEmdashes" type="button" class="px-2.5 py-1 rounded-md font-medium bg-stone-100 hover:bg-stone-200 text-[#14191F] transition">Trim Em-Dashes</button>
+          <button id="btnAiModalMobile" type="button" class="md:hidden px-2.5 py-1 rounded-md font-medium bg-amber-50 text-amber-800 border border-amber-200">Gemini Rewrite</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Optional Gemini API Deep Rewrite Modal -->
+  <div id="aiModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-[#E5E3DC] rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-semibold text-[#14191F]">Optional Gemini Deep Rewrite</h2>
+        <button id="btnCloseAiModal" type="button" class="p-1 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="text-xs text-stone-600 leading-relaxed">
+        The built-in scanner and one-click fixes work completely locally. If you want a full sentence-by-sentence rewrite using your 6-rule Medical Margin rubric, paste a Gemini API key below (stays in your browser only).
+      </p>
+      <div class="space-y-2">
+        <label for="geminiKeyInput" class="block text-xs font-medium text-[#14191F]">Gemini API Key</label>
+        <input id="geminiKeyInput" type="password" placeholder="AIza..." class="w-full px-3 py-2 text-xs rounded-lg border border-[#E5E3DC] focus:border-teal-600 focus:outline-none" />
+      </div>
+      <div class="space-y-2">
+        <label for="rewriteStrength" class="block text-xs font-medium text-[#14191F]">Rewrite Intensity</label>
+        <select id="rewriteStrength" class="w-full px-3 py-2 text-xs rounded-lg border border-[#E5E3DC] bg-white focus:border-teal-600 focus:outline-none">
+          <option value="light">Light Polish — Keep my wording, fix only AI tells</option>
+          <option value="balanced" selected>Balanced — Smooth cadence + ground Indian clinical voice</option>
+          <option value="sharp">Sharp Editorial — Punchier Substack rhythm, zero fluff</option>
+        </select>
+      </div>
+      <div id="aiModalError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></div>
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-semibold text-emerald-950">Recommended: Line-Editor Audit (No Rewrite)</div>
+          <button id="btnRunAudit" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white transition shrink-0">Run Line-Editor Audit</button>
+        </div>
+        <p class="text-[11px] text-emerald-900 leading-snug">Gemini flags exact spots to tighten and wraps them in [[ brackets ]]—without rewriting your text—so you edit in your own voice.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+        <button id="btnCancelAiModal" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:bg-stone-100">Cancel</button>
+        <button id="btnSaveKeyOnly" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[#E5E3DC] bg-white hover:bg-stone-50 text-[#14191F] transition">Save Key</button>
+        <button id="btnRunGemini" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 transition">Run Deep Rewrite</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Human-First Manual Rewrite Modal -->
+  <div id="manualModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-[#E5E3DC] rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span id="manualBadge" class="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-teal-50 text-teal-800">Human Rewrite</span>
+          <h2 class="text-sm sm:text-base font-semibold text-[#14191F]">Rewrite in Your Own Voice</h2>
+        </div>
+        <button id="btnCloseManual" type="button" class="p-1 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="bg-stone-50 border border-[#E5E3DC] rounded-xl p-3 space-y-1.5">
+        <div class="text-[11px] font-semibold uppercase tracking-wide text-stone-500">Flagged AI-Sounding Part</div>
+        <div id="manualOriginal" class="editorial-font text-sm text-[#14191F] leading-relaxed"></div>
+      </div>
+      <div id="manualCoachTip" class="text-xs text-teal-900 bg-teal-50 border border-teal-200 rounded-xl px-3 py-2.5 leading-snug"></div>
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <label for="manualInput" class="text-xs font-semibold text-[#14191F]">Your human version (say it like you're telling a friend):</label>
+          <button id="btnManualClearFresh" type="button" class="text-[11px] font-medium text-teal-700 hover:underline">Type from scratch</button>
+        </div>
+        <textarea id="manualInput" rows="4" class="w-full p-3 editorial-font text-sm leading-relaxed rounded-xl border border-[#E5E3DC] focus:border-teal-600 focus:outline-none"></textarea>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button id="btnManualFallbackAi" type="button" class="text-xs font-medium text-amber-800 hover:underline">Stuck? Use Gemini instead</button>
+        <div class="flex items-center gap-2">
+          <button id="btnCancelManual" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 hover:bg-stone-100">Cancel</button>
+          <button id="btnSaveManual" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 hover:bg-teal-800 text-white transition">Save My Rewrite</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-[#14191F] text-white text-xs font-medium px-3.5 py-2.5 rounded-lg shadow-lg"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SAMPLE_DRAFT = `The Myth of the "Harmless" 3-Day Steroid
+
+How a prescription-only drug costing about a rupee a tablet became an everyday shortcut for colds, viral fevers, and routine pain.
+
+By the next morning, the fever is gone. The body ache has vanished, and the three or four medicines you picked up for a stubborn cold look like an instant success. You get back to work and never think about the prescription again.
+
+Chances are, you never looked closely at the cheapest strip in that packet. It is a corticosteroid costing barely ₹10 to ₹11, stamped with a red prescription-only warning box. Across India, oral and injectable steroids are routinely prescribed in outpatient clinics and sold over pharmacy counters for everyday colds, viral fevers, and post-travel soreness that the body would have cleared on its own. The drug didn't fight the infection. It silenced your symptoms fast enough to feel like a cure, while carrying short-term risks few patients are ever told to watch for.
+
+Why a Steroid Feels Like Magic
+
+When a virus enters your body, most of the misery you feel isn't caused by the germ directly. It is caused by your own immune system fighting back. Immune cells release chemical signals that raise your temperature, trigger body aches, and swell inflamed tissues like a sore throat. It feels awful, but that response is part of how your body fights the infection and forces you to rest.
+
+A corticosteroid does not kill the virus. Instead, it hits the master switch on that immune machinery. It shuts down fever, swelling, and pain signals within hours, and can even give the brain a brief lift in alertness. Because the symptoms vanish so quickly, it creates the illusion of an instant cure.
+
+Timing does the rest of the convincing. Most uncomplicated viral colds and fevers clear naturally in five to seven days. Because people usually visit a clinic or pharmacy around day two or three, right as symptoms peak, finishing a short course of tablets lines up almost perfectly with the body's own recovery clock. The illness was already on its way out. The steroid takes the credit, while temporarily lowering your immune guard.
+
+What the Evidence Actually Shows
+
+Corticosteroids are heavy-duty drugs built for serious situations: calming a severe asthma attack, stopping a dangerous allergic reaction, or controlling autoimmune diseases like lupus. Now imagine a drug meant for those conditions being handed out for a common cold or a two-day viral fever.
+
+In 2017, a landmark clinical trial in JAMA (the OSAC trial) put this habit to the test across 54 family practices in England. Researchers gave 401 otherwise healthy adults with acute chesty coughs, strictly excluding anyone with asthma or chronic lung disease, a five-day course of oral prednisolone at 40 mg a day, or a dummy pill. The steroid saved zero days. Coughs stayed moderately bad for a median of five days in both groups, and symptom severity between days two and four barely budged (1.99 versus 2.16 on a six-point scale).
+
+If a short course truly were harmless, a useless prescription would only waste ₹10. A separate 2017 study in The BMJ showed it isn't. Tracking more than 1.5 million adults in the United States, researchers found that roughly one in five received a short-term oral steroid, most commonly for everyday complaints like upper respiratory infections, back pain, and allergies. These were not extreme hospital doses. The typical course lasted just six days at a median dose equivalent to 20 mg of prednisone a day (roughly 3 mg of dexamethasone).
+
+Yet within five to 30 days of starting those brief courses, steroid use was linked to roughly a five-fold jump in hospitalizations for sepsis (a life-threatening whole-body infection), a three-fold jump in dangerous blood clots, and nearly a two-fold jump in fractures.
+
+To be fair to the numbers, the individual odds for any one healthy adult remain small. Over the 90 days following a clinic visit, the BMJ study observed about 5 sepsis hospitalizations per 10,000 steroid users versus 2 per 10,000 non-users; 14 versus 9 blood clots; and 51 versus 39 fractures.
+
+On a personal level, those odds are easy to shrug off. Across millions of routine clinic and pharmacy visits in India, they are not. Even a few days of steroids can spike blood sugar sharply in a country where tens of millions of adults live with undiagnosed diabetes or prediabetes, irritate the stomach lining, and disrupt sleep. Worse, muting a fever early can hide warning signs when what looks like a simple viral fever on day two turns out to be dengue, typhoid, or a hidden bacterial infection. And one "three-day course" rarely stays one. Once a shortcut works, patients often repeat it every few months for the next cold, cough, or backache.
+
+Why the Shortcut Survives
+
+Nobody wants to spend four days stuck at home nursing a fever, eating boring food while work and responsibilities pile up. Naturally, patients want fast relief so they can get on with their lives, and they often judge how good a clinic or medicine is by how quickly the symptoms disappear.
+
+That expectation shapes outpatient practice. In crowded clinics with three-minute consultations, explaining why a viral fever needs paracetamol, fluids, and patience takes longer, and risks losing a frustrated patient to the clinic down the road that delivers overnight relief. Meanwhile, at pharmacy counters, systemic steroids fall under India's Schedule H rules, which legally require a doctor's prescription and that unmistakable red warning box on every strip. Yet unlike Schedule H1 antibiotics, which require pharmacists to log every sale in a separate, auditable register, Schedule H drugs leave no dedicated tracking trail. Over-the-counter dispensing stays easy and rarely enforced.
+
+One Simple Habit Before You Swallow
+
+Next time you leave a clinic or pharmacy with medicines for a minor illness, ask the doctor one plain question: what is each tablet for?
+
+In a packed Indian OPD, you won't always get a detailed answer. If you don't, snap a quick photo of the strip or prescription and look up the generic name printed beneath the brand. Common oral steroids often end in -sone or -solone (such as dexamethasone, betamethasone, prednisolone, or methylprednisolone), along with deflazacort.
+
+One important caution: don't let the frightening, generalized side-effect lists on Google send you into a panic, and never abruptly stop a steroid prescribed for a genuine condition like asthma or a chronic inflammatory illness. Instead, if you spot a steroid in a prescription for a routine cold, mild viral fever, or everyday body ache, check back with your doctor and ask: Is this steroid truly necessary here, or can I skip it?
+
+Feeling better by morning does not prove a medicine cured you. Asking one extra question takes two minutes, and it is a lot cheaper than dealing with a side effect you never needed to risk in the first place.`;
+
+      const POCKET5_ITEMS = [
+        {
+          id: 'p5_cadence',
+          title: 'Read-aloud cadence pass',
+          desc: 'Read out loud; break up repetitive "Not X. It\'s Y." pairs and robotic rhythm.'
+        },
+        {
+          id: 'p5_empathy',
+          title: 'Empathetic ground reality',
+          desc: 'Explain patient, GP, and chemist pressures fairly without lecturing or demonizing.'
+        },
+        {
+          id: 'p5_questions',
+          title: 'Specific doctor questions',
+          desc: 'Replace generic "consult your doctor" boilerplate with concrete questions readers can ask.'
+        },
+        {
+          id: 'p5_citations',
+          title: 'Evidence, math & live links',
+          desc: 'Verify trial numbers (relative + absolute risk), working hyperlinks, and ₹ price math.'
+        },
+        {
+          id: 'p5_regulatory',
+          title: 'Regulatory & clinical check',
+          desc: 'Confirm Schedule H / H1 / CDSCO framing and plain-English clinical explanations.'
+        },
+        {
+          id: 'p5_ending',
+          title: 'Blunt, grounded ending',
+          desc: 'Cut overly tidy bow-tied mic-drop lines; end with a sharp real-world takeaway.'
+        },
+        {
+          id: 'p5_specifics',
+          title: 'Inject lived specifics',
+          desc: 'Add 1–2 real OPD, pharmacy, or personal details only you know—break AI generalities.'
+        }
+      ];
+
+      // Detection Dictionaries
+      const CORPORATE_CLICHES = [
+        { pattern: /\breal-world multipliers\b/gi, fix: 'real-world risks in Indian clinics', why: 'Consulting slide-deck jargon. Name the concrete clinical reality instead.' },
+        { pattern: /\bbiolog(ical|y) bill\b/gi, fix: 'hidden side effects', why: 'Tries too hard to sound clever; state the medical downside plainly.' },
+        { pattern: /\bdelve(s|d|ing)?\b/gi, fix: 'look closely', why: 'Classic AI vocabulary tell.' },
+        { pattern: /\blandscape\b/gi, fix: 'reality', why: 'Overused abstract framing.' },
+        { pattern: /\bparadigm\b/gi, fix: 'approach', why: 'Academic/corporate buzzword.' },
+        { pattern: /\bleverage(s|d|ing)?\b/gi, fix: 'use', why: 'Corporate jargon.' },
+        { pattern: /\bholistic\b/gi, fix: 'complete', why: 'Vague wellness/corporate buzzword.' },
+        { pattern: /\bgame-?changer\b/gi, fix: 'major shift', why: 'Marketing cliché.' },
+        { pattern: /\btapestry\b/gi, fix: 'mix', why: 'Classic AI metaphor.' },
+        { pattern: /\btestament to\b/gi, fix: 'proof of', why: 'AI-smoothed dramatic phrasing.' },
+        { pattern: /\bunderscore(s|d|ing)?\b/gi, fix: 'show', why: 'Stiff editorial cliché.' },
+        { pattern: /\bpivotal\b/gi, fix: 'key', why: 'Overused AI emphasis word.' },
+        { pattern: /\bseamless(ly)?\b/gi, fix: 'smoothly', why: 'Marketing jargon.' },
+        { pattern: /\brobust\b/gi, fix: 'strong', why: 'Overused in AI medical summaries.' },
+        { pattern: /\bcrucial\b/gi, fix: 'key', why: 'Dramatic AI buzzword; use a plainer word.' },
+        { pattern: /\belevate(s|d|ing)?\b/gi, fix: 'raise', why: 'Overused AI buzzword; use a concrete verb.' },
+        { pattern: /\bnuanced\b/gi, fix: 'subtle', why: 'AI favorite adjective; show the nuance instead of naming it.' }
+      ];
+
+      const FILLER_SMOOTHING = [
+        { pattern: /\bquietly\s+/gi, fix: '', why: 'AI-smoothed adverb. Cut it to make the verb stronger.' },
+        { pattern: /\bsimply\s+/gi, fix: '', why: 'Unnecessary filler adverb that softens direct prose.' },
+        { pattern: /\bmoreover,\s*/gi, fix: '', why: 'Stiff academic transition. Start directly with the point.' },
+        { pattern: /\bfurthermore,\s*/gi, fix: '', why: 'Stiff academic transition. Cut or use a plain pivot.' },
+        { pattern: /\badditionally,\s*/gi, fix: '', why: 'Template transition. Often unnecessary.' },
+        { pattern: /\bit is important to (note|remember) that\s+/gi, fix: '', why: 'Classic throat-clearing. Jump straight to the fact.' },
+        { pattern: /\bit is easy to look for villains here[^.]*\.\s*/gi, fix: '', why: 'Throat-clearing opener. Delete it and start with the scene.' },
+        { pattern: /\bbland sick-day food\b/gi, fix: 'boring food', why: 'Sounds Americanized; keep your natural Indian phrasing.' },
+        { pattern: /\bneedless to say,\s*/gi, fix: '', why: 'Filler phrase that adds nothing.' },
+        { pattern: /\bat the end of the day,\s*/gi, fix: '', why: 'Cliché filler.' },
+        { pattern: /\bconsequently,\s*/gi, fix: 'So ', why: 'Stiff AI transition. Swap for "So" or start directly.' }
+      ];
+
+      const TEMPLATE_TRANSITIONS = [
+        { pattern: /\bYou don't need [^—\n.]+(?:—|--)\s*just one small habit\b/gi, fix: 'Next time you leave a clinic or pharmacy', why: 'LinkedIn/self-help newsletter hook. Skip straight to the action.' },
+        { pattern: /\bOne Simple Habit Before You Swallow\b/g, fix: 'Before You Swallow the Strip', why: '"One Simple Habit" reads like a productivity listicle.' },
+        { pattern: /\bOne Simple Habit\b(?! Before You Swallow)/gi, fix: 'One Question Worth Asking', why: 'Self-help newsletter phrasing.' },
+        { pattern: /\bTo be fair to the numbers,\s*/gi, fix: '', why: 'Template AI signposting. State the individual odds directly.' },
+        { pattern: /\bOne important caution:\s*/gi, fix: '', why: 'Template signposting label. Let the caution stand on its own.' },
+        { pattern: /\bMeanwhile,\s*/g, fix: '', why: 'Newsletter-style transition. Cutting it tightens the paragraph.' },
+        { pattern: /\bHere'?s the (thing|catch|reality):\s*/gi, fix: '', why: 'Overused Substack/AI hook.' },
+        { pattern: /\bThe bottom line:\s*/gi, fix: '', why: 'Rigid summary label.' },
+        { pattern: /\bNow imagine\b[^.\n]*\./gi, fix: null, why: 'Classic AI rhetorical pivot ("Now imagine..."). Cut the setup and state the contrast directly.' },
+        { pattern: /\bare far from harmless\b/gi, fix: null, why: 'Slightly cliché opener ("far from harmless"). Lead with a sharper fact or concrete verb.' },
+        { pattern: /\bOn a personal level,\s*/gi, fix: 'Individually, ', why: 'Generic filler opener; "Individually," is tighter.' },
+        { pattern: /\bmerely\b/gi, fix: 'just', why: 'Feels slightly formal/AI; "just" sounds more natural.' }
+      ];
+
+      const STRUCTURE_WARMUP_HEDGE = [
+        { pattern: /^(?:In today'?s [^.\n]+\.|When it comes to [^.\n]+\.|In a world where [^.\n]+\.)/gim, fix: null, why: 'AI "Warm-Up" intro. Delete this broad throat-clearing line and start where your real point begins.' },
+        { pattern: /\b(?:In conclusion,|Ultimately,|To sum up,|In summary,|All in all,)[^.\n]*\./gi, fix: null, why: 'AI "Wrap-Up" summary. Cut the essay bow and end on a sharp takeaway, specific example, or question.' },
+        { pattern: /\b(?:While some argue|On the one hand|Some experts believe|It can be argued that|It is worth noting that)[^.\n]*\./gi, fix: null, why: 'AI hedging / fence-sitting. Substack readers subscribe for a clear stance—rewrite directly in your own voice.' }
+      ];
+
+      const CONTRACTION_RULES = [
+        { pattern: /\bdo not\b/g, fix: "don't" },
+        { pattern: /\bDo not\b/g, fix: "Don't" },
+        { pattern: /\bdoes not\b/g, fix: "doesn't" },
+        { pattern: /\bdid not\b/g, fix: "didn't" },
+        { pattern: /\bit is\b/g, fix: "it's" },
+        { pattern: /\bIt is\b/g, fix: "It's" },
+        { pattern: /\byou will\b/g, fix: "you'll" },
+        { pattern: /\bis not\b/g, fix: "isn't" },
+        { pattern: /\bare not\b/g, fix: "aren't" },
+        { pattern: /\bwere not\b/g, fix: "weren't" },
+        { pattern: /\bthat is\b/g, fix: "that's" },
+        { pattern: /\bwill not\b/g, fix: "won't" },
+        { pattern: /\bcannot\b/g, fix: "can't" }
+      ];
+
+      // App State
+      const state = {
+        text: SAMPLE_DRAFT,
+        baselineText: SAMPLE_DRAFT,
+        history: [],
+        view: 'write', // write | xray | diff
+        sideTab: 'flags', // flags | checklist
+        audience: 'balanced', // balanced | public | clinical
+        filter: 'all',
+        activeFlagId: null,
+        flags: [],
+        checklist: {},
+        speaking: false,
+        showBrackets: true,
+        humanEdits: 0,
+        manualFlagId: null,
+        auditNotes: []
+      };
+
+      // Load saved draft, baseline, checklist, audience & API key safely
+      function persistWorkspace() {
+        try {
+          localStorage.setItem('mm_draft_text', state.text);
+          localStorage.setItem('mm_baseline_text', state.baselineText);
+          localStorage.setItem('mm_human_edits', String(state.humanEdits));
+          localStorage.setItem('mm_audience', state.audience);
+          const el = document.getElementById('saveStatus');
+          if (el) el.textContent = 'Auto-saved locally';
+        } catch (e) {
+          const el = document.getElementById('saveStatus');
+          if (el) el.textContent = 'Session-only mode';
+        }
+      }
+
+      try {
+        const savedDraft = localStorage.getItem('mm_draft_text');
+        if (savedDraft !== null) state.text = savedDraft;
+        const savedBase = localStorage.getItem('mm_baseline_text');
+        if (savedBase !== null) state.baselineText = savedBase;
+        const savedEdits = localStorage.getItem('mm_human_edits');
+        if (savedEdits !== null) state.humanEdits = parseInt(savedEdits, 10) || 0;
+        const savedAud = localStorage.getItem('mm_audience');
+        if (savedAud) {
+          state.audience = savedAud;
+          document.querySelectorAll('.audience-btn').forEach(b => {
+            const active = b.dataset.audience === state.audience;
+            b.className = active
+              ? 'audience-btn px-2.5 py-1 rounded-full font-semibold bg-teal-700 text-white transition'
+              : 'audience-btn px-2.5 py-1 rounded-full font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition';
+          });
+        }
+        const savedCheck = localStorage.getItem('mm_pocket5_checklist');
+        if (savedCheck) state.checklist = JSON.parse(savedCheck);
+        const savedKey = localStorage.getItem('mm_gemini_key');
+        if (savedKey) document.getElementById('geminiKeyInput').value = savedKey;
+      } catch (e) { /* sandbox storage fallback */ }
+
+      // DOM Elements
+      const draftInput = document.getElementById('draftInput');
+      const panelWrite = document.getElementById('panelWrite');
+      const panelXray = document.getElementById('panelXray');
+      const panelDiff = document.getElementById('panelDiff');
+      const xrayContent = document.getElementById('xrayContent');
+      const diffContent = document.getElementById('diffContent');
+      const flagsList = document.getElementById('flagsList');
+      const checklistItems = document.getElementById('checklistItems');
+      const toastEl = document.getElementById('toast');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0', 'translate-y-2');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('opacity-0', 'translate-y-2');
+        }, 2600);
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function countSyllables(word) {
+        const w = word.toLowerCase().replace(/[^a-z]/g, '');
+        if (!w) return 0;
+        if (w.length <= 3) return 1;
+        const cleaned = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+        const m = cleaned.match(/[aeiouy]{1,2}/g);
+        return m ? Math.max(1, m.length) : 1;
+      }
+
+      // Analyze text against the 6 Medical Margin rules
+      function analyzeText(text) {
+        const flags = [];
+        let idCounter = 1;
+
+        function addFlag(type, start, end, match, why, fix, label) {
+          flags.push({
+            id: 'f_' + (idCounter++),
+            type,
+            start,
+            end,
+            match,
+            why,
+            fix,
+            label
+          });
+        }
+
+        // 1. Detect "Not X. It's Y." / Staccato Antithesis pairs
+        const antithesisRegex = /([^.!?\n]{10,160}\b(?:not|n't|never|isn't|aren't|wasn't|weren't|didn't|doesn't|don't)\b[^.!?\n]{2,100}[.!?]\s+)(?:It(?:'s| is|'ll)?|They(?:'re| are)?|Instead,|The\s+[a-z]+|Across\s+[a-z]+)[^.!?\n]{8,160}[.!?]/gi;
+        let m;
+        while ((m = antithesisRegex.exec(text)) !== null) {
+          addFlag(
+            'antithesis',
+            m.index,
+            m.index + m[0].length,
+            m[0],
+            'Two-sentence "Not X. It\'s Y." rhythm. Keep 1–2 for punch, but repeating this pattern feels AI-generated. Try blending into one direct sentence.',
+            null,
+            'Not X. It\'s Y.'
+          );
+        }
+
+        // 2. Corporate / Consulting Jargon & AI Clichés
+        CORPORATE_CLICHES.forEach(rule => {
+          const rx = new RegExp(rule.pattern.source, rule.pattern.flags);
+          while ((m = rx.exec(text)) !== null) {
+            addFlag('jargon', m.index, m.index + m[0].length, m[0], rule.why, rule.fix, 'Cliché / Jargon');
+          }
+        });
+
+        // 3. Voice Smoothing & AI Fillers
+        FILLER_SMOOTHING.forEach(rule => {
+          const rx = new RegExp(rule.pattern.source, rule.pattern.flags);
+          while ((m = rx.exec(text)) !== null) {
+            addFlag('filler', m.index, m.index + m[0].length, m[0], rule.why, rule.fix, 'AI Filler');
+          }
+        });
+
+        // 4. Template Signposting & Self-Help Transitions
+        TEMPLATE_TRANSITIONS.forEach(rule => {
+          const rx = new RegExp(rule.pattern.source, rule.pattern.flags);
+          while ((m = rx.exec(text)) !== null) {
+            addFlag('transition', m.index, m.index + m[0].length, m[0], rule.why, rule.fix, 'Signposting');
+          }
+        });
+
+        // 5. Em-dashes
+        const emdashRegex = /—/g;
+        while ((m = emdashRegex.exec(text)) !== null) {
+          addFlag('emdash', m.index, m.index + 1, '—', 'Stacked em-dashes create a monotonous AI cadence. Swap excess ones for a comma or full stop.', ', ', 'Em-Dash');
+        }
+
+        // 6. Stat-Pile Detector (flags paragraphs stacked with too many numbers/dosages for easy reading/listening)
+        const statThreshold = state.audience === 'public' ? 4 : state.audience === 'clinical' ? 8 : 5;
+        const paraRegex = /[^\n]+/g;
+        let pm;
+        while ((pm = paraRegex.exec(text)) !== null) {
+          const para = pm[0];
+          const nums = para.match(/(?:₹\s*\d[\d.,]*|\b\d+(?:[.,]\d+)?(?:\s*(?:mg|ml|mcg|%|per\s+10,000|million|fold))?\b)/gi) || [];
+          if (nums.length >= statThreshold) {
+            addFlag(
+              'statpile',
+              pm.index,
+              pm.index + para.length,
+              para,
+              `Contains ${nums.length} numbers/dosages in one paragraph. Heavy to read or listen to—lead with the plain takeaway, keep 1–2 anchor numbers, and link the rest.`,
+              null,
+              'Stat Pile'
+            );
+          }
+        }
+
+        // 7. AI Warm-Up, Wrap-Up & Hedging
+        STRUCTURE_WARMUP_HEDGE.forEach(rule => {
+          const rx = new RegExp(rule.pattern.source, rule.pattern.flags);
+          while ((m = rx.exec(text)) !== null) {
+            addFlag('structure', m.index, m.index + m[0].length, m[0], rule.why, null, 'Warm-Up / Hedge');
+          }
+        });
+
+        // 8. Uniform Rhythm (3+ consecutive medium-length sentences 12-25 words with low spread) & Rule of Three
+        const paraRx2 = /[^\n]+/g;
+        while ((pm = paraRx2.exec(text)) !== null) {
+          const para = pm[0];
+          const pSents = para.split(/(?<=[.!?])\s+/).map(x => x.trim()).filter(Boolean);
+          if (pSents.length >= 3) {
+            const lens = pSents.map(x => x.split(/\s+/).length);
+            const allMedium = lens.every(l => l >= 12 && l <= 25);
+            const spread = Math.max(...lens) - Math.min(...lens);
+            if (allMedium && spread <= 6) {
+              addFlag(
+                'rhythm',
+                pm.index,
+                pm.index + para.length,
+                para,
+                `Uniform AI rhythm (${lens.join(', ')} words per sentence). Mix in a short punchy line or rewrite one sentence how you would say it aloud.`,
+                null,
+                'Uniform Rhythm'
+              );
+            }
+          }
+        }
+        const ruleOfThreeRx = /\b([a-z]{3,16}),\s+([a-z]{3,16}),\s+and\s+([a-z]{3,16})\b/gi;
+        while ((m = ruleOfThreeRx.exec(text)) !== null) {
+          addFlag(
+            'rhythm',
+            m.index,
+            m.index + m[0].length,
+            m[0],
+            'Classic AI "Rule of Three" grouping. Try cutting one of the three items to sound more natural.',
+            null,
+            'Rule of Three'
+          );
+        }
+
+        // 9. Stiff uncontracted pairs (do not -> don't, it is -> it's)
+        CONTRACTION_RULES.forEach(rule => {
+          const rx = new RegExp(rule.pattern.source, rule.pattern.flags);
+          while ((m = rx.exec(text)) !== null) {
+            addFlag(
+              'contraction',
+              m.index,
+              m.index + m[0].length,
+              m[0],
+              `Sounds slightly formal/AI-stiff. Swap "${m[0]}" for "${rule.fix}" unless you are emphasizing it.`,
+              rule.fix,
+              'Contraction'
+            );
+          }
+        });
+
+        // 10. Single-sentence "not X, but rather Y" / "do not X; instead, Y" symmetry
+        const singleContrastRx = /[^.!?\n]{8,120}\b(?:not|n't)\b[^.!?\n]{4,70}(?:,\s*but rather|;\s*instead,)[^.!?\n]{6,120}[.!?]/gi;
+        while ((m = singleContrastRx.exec(text)) !== null) {
+          addFlag(
+            'antithesis',
+            m.index,
+            m.index + m[0].length,
+            m[0],
+            'Single-sentence "not X, but rather Y" AI symmetry. Rewrite as one direct, punchy statement.',
+            null,
+            'Not X, But Y'
+          );
+        }
+
+        // 11. Dense Multi-Idea Paragraph Alert (> 90 words)
+        const denseParaRx = /[^\n]+/g;
+        while ((pm = denseParaRx.exec(text)) !== null) {
+          const para = pm[0];
+          const wCount = para.trim().split(/\s+/).filter(Boolean).length;
+          if (wCount >= 90) {
+            addFlag(
+              'rhythm',
+              pm.index,
+              pm.index + para.length,
+              para,
+              `Dense paragraph (${wCount} words). Likely packs multiple ideas together—split into two shorter paragraphs so each point hits harder.`,
+              null,
+              'Dense Paragraph'
+            );
+          }
+        }
+
+        // 12. Copyedit Hygiene (missing space after period, stray space before comma, mixed number style)
+        const missSpaceRx = /([a-z]{2,})\.([A-Z][a-z]+)/g;
+        while ((m = missSpaceRx.exec(text)) !== null) {
+          addFlag('copyedit', m.index, m.index + m[0].length, m[0], 'Missing space after period.', `${m[1]}. ${m[2]}`, 'Typo / Space');
+        }
+        const straySpaceRx = /([a-zA-Z0-9])\s+([,;:])/g;
+        while ((m = straySpaceRx.exec(text)) !== null) {
+          addFlag('copyedit', m.index, m.index + m[0].length, m[0], 'Extra space before punctuation.', `${m[1]}${m[2]}`, 'Punctuation');
+        }
+        const hasSpelledSmall = /\b(?:two|three|four|five|six|seven|eight|nine)(?:-|\s)/i.test(text);
+        if (hasSpelledSmall) {
+          const digitSmallRx = /\b([2-9])(?:-day|-minute|\s+(?:days?|months?|weeks?|minutes?))\b/gi;
+          while ((m = digitSmallRx.exec(text)) !== null) {
+            addFlag('copyedit', m.index, m.index + m[0].length, m[0], 'Mixed number style (you spell out one–nine elsewhere). Consider spelling out for consistency.', null, 'Number Style');
+          }
+        }
+
+        // 13. Merge live Gemini Line-Editor Audit Notes (matched verbatim in current text)
+        if (state.auditNotes && state.auditNotes.length) {
+          state.auditNotes.forEach(note => {
+            if (!note.quote) return;
+            const idx = text.indexOf(note.quote);
+            if (idx !== -1) {
+              addFlag(
+                'audit',
+                idx,
+                idx + note.quote.length,
+                note.quote,
+                `${note.issue}${note.tip ? ' Fix: ' + note.tip : ''}`,
+                null,
+                note.category || 'Editor Audit'
+              );
+            }
+          });
+        }
+
+        // Sort flags by position
+        flags.sort((a, b) => a.start - b.start);
+
+        // Readability & Stats
+        const words = text.trim() ? text.trim().split(/\s+/) : [];
+        const wordCount = words.length;
+        const sentences = text.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+        const sentCount = Math.max(1, sentences.length);
+        const syllables = words.reduce((acc, w) => acc + countSyllables(w), 0);
+
+        const avgSentLen = wordCount ? (wordCount / sentCount) : 0;
+        const fkGrade = wordCount > 10
+          ? Math.max(1, Math.min(18, 0.39 * avgSentLen + 11.8 * (syllables / Math.max(1, wordCount)) - 15.59))
+          : 0;
+
+        // Sentence length variety (standard deviation)
+        const sentLengths = sentences.map(s => s.split(/\s+/).filter(Boolean).length);
+        let varietyLabel = '—';
+        if (sentLengths.length >= 3) {
+          const mean = sentLengths.reduce((a, b) => a + b, 0) / sentLengths.length;
+          const variance = sentLengths.reduce((a, l) => a + Math.pow(l - mean, 2), 0) / sentLengths.length;
+          const sd = Math.sqrt(variance);
+          varietyLabel = sd >= 7 ? 'Natural' : sd >= 4.5 ? 'Moderate' : 'Uniform';
+        }
+
+        // Counts by category
+        const counts = {
+          antithesis: flags.filter(f => f.type === 'antithesis').length,
+          jargon: flags.filter(f => f.type === 'jargon').length,
+          filler: flags.filter(f => f.type === 'filler').length,
+          transition: flags.filter(f => f.type === 'transition').length,
+          emdash: flags.filter(f => f.type === 'emdash').length,
+          statpile: flags.filter(f => f.type === 'statpile').length,
+          structure: flags.filter(f => f.type === 'structure').length,
+          rhythm: flags.filter(f => f.type === 'rhythm').length,
+          contraction: flags.filter(f => f.type === 'contraction').length,
+          copyedit: flags.filter(f => f.type === 'copyedit').length,
+          audit: flags.filter(f => f.type === 'audit').length
+        };
+
+        // Human Voice Score (0-100)
+        let penalty = 0;
+        if (counts.antithesis > 2) penalty += (counts.antithesis - 2) * 3;
+        else if (counts.antithesis > 0) penalty += counts.antithesis * 1;
+        penalty += counts.jargon * 5;
+        penalty += counts.filler * 3;
+        penalty += counts.transition * 2.5;
+        if (counts.emdash > 4) penalty += (counts.emdash - 4) * 2;
+        penalty += counts.statpile * 3.5;
+        penalty += counts.structure * 4;
+        penalty += counts.rhythm * 2.5;
+        penalty += Math.min(8, counts.contraction * 1);
+        if (varietyLabel === 'Uniform') penalty += 5;
+
+        // Audience fit penalty
+        const targetRange = state.audience === 'public'
+          ? [7, 10]
+          : state.audience === 'clinical'
+            ? [11, 15]
+            : [8.5, 12]; // balanced: Public + Doctors
+        let audienceNote = 'Paste a draft to analyze audience fit.';
+        if (wordCount > 15) {
+          if (fkGrade < targetRange[0]) {
+            audienceNote = `Reads very simple (Grade ${fkGrade.toFixed(1)}). Easy for the public; add a touch more clinical specificity if needed.`;
+          } else if (fkGrade > targetRange[1]) {
+            penalty += 5;
+            audienceNote = `Slightly dense (Grade ${fkGrade.toFixed(1)}) for your ${state.audience === 'public' ? 'General Public' : 'Public + Doctors'} target. Break up long sentences.`;
+          } else {
+            audienceNote = `Right in the sweet spot (Grade ${fkGrade.toFixed(1)}) for ${state.audience === 'balanced' ? 'both everyday readers and doctors' : state.audience === 'public' ? 'general public readers' : 'medical professionals'}.`;
+          }
+        }
+
+        const score = wordCount === 0 ? 0 : Math.max(12, Math.min(100, Math.round(100 - penalty)));
+
+        return { flags, counts, wordCount, avgSentLen, fkGrade, varietyLabel, score, audienceNote };
+      }
+
+      // Render X-Ray view with non-overlapping highlights
+      function renderXray(text, flags) {
+        if (!text.trim()) {
+          xrayContent.innerHTML = '<p class="text-stone-400 italic text-sm">Paste a draft in Write mode to inspect highlights here.</p>';
+          return;
+        }
+        const filtered = state.filter === 'all' ? flags : flags.filter(f => f.type === state.filter);
+        // Deduplicate overlapping ranges (keep earlier/shorter specific match if nested)
+        const nonOverlapping = [];
+        let cursor = 0;
+        for (const f of filtered) {
+          if (f.start >= cursor) {
+            nonOverlapping.push(f);
+            cursor = f.end;
+          }
+        }
+
+        let html = '';
+        let lastIdx = 0;
+        for (const f of nonOverlapping) {
+          html += escapeHtml(text.slice(lastIdx, f.start));
+          const activeClass = state.activeFlagId === f.id ? ' hl-active' : '';
+          const bOpen = state.showBrackets ? '<span class="bracket-tag">[[</span>' : '';
+          const bClose = state.showBrackets ? '<span class="bracket-tag">]]</span>' : '';
+          html += `<mark data-flag-id="${f.id}" class="hl-${f.type}${activeClass}" title="${escapeHtml(f.label)} — click to rewrite manually">${bOpen}${escapeHtml(text.slice(f.start, f.end))}${bClose}</mark>`;
+          lastIdx = f.end;
+        }
+        html += escapeHtml(text.slice(lastIdx));
+
+        // Convert double newlines into paragraphs
+        const paras = html.split(/\n{2,}/).map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+        xrayContent.innerHTML = paras;
+      }
+
+      // Word-level simple diff for Diff View
+      function renderDiff(oldText, newText) {
+        if (oldText === newText) {
+          diffContent.innerHTML = '<p class="text-stone-500 text-sm">No changes from baseline yet. Click <strong>Clean AI Tells</strong> or apply individual fixes to see a live diff.</p>';
+          return;
+        }
+        const oldParas = oldText.split(/\n{2,}/);
+        const newParas = newText.split(/\n{2,}/);
+        const maxLen = Math.max(oldParas.length, newParas.length);
+        const blocks = [];
+
+        for (let i = 0; i < maxLen; i++) {
+          const a = (oldParas[i] || '').trim();
+          const b = (newParas[i] || '').trim();
+          if (a === b) {
+            blocks.push(`<p class="text-stone-500">${escapeHtml(b)}</p>`);
+            continue;
+          }
+          const aWords = a ? a.split(/\s+/) : [];
+          const bWords = b ? b.split(/\s+/) : [];
+          // Simple LCS diff per paragraph
+          const m = aWords.length, n = bWords.length;
+          if (m * n > 35000) {
+            blocks.push(`<p><span class="diff-del">${escapeHtml(a)}</span> <span class="diff-add">${escapeHtml(b)}</span></p>`);
+            continue;
+          }
+          const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+          for (let x = m - 1; x >= 0; x--) {
+            for (let y = n - 1; y >= 0; y--) {
+              dp[x][y] = aWords[x] === bWords[y] ? dp[x + 1][y + 1] + 1 : Math.max(dp[x + 1][y], dp[x][y + 1]);
+            }
+          }
+          let x = 0, y = 0, out = [];
+          while (x < m && y < n) {
+            if (aWords[x] === bWords[y]) {
+              out.push(escapeHtml(aWords[x]));
+              x++; y++;
+            } else if (dp[x + 1][y] >= dp[x][y + 1]) {
+              out.push(`<span class="diff-del">${escapeHtml(aWords[x])}</span>`);
+              x++;
+            } else {
+              out.push(`<span class="diff-add">${escapeHtml(bWords[y])}</span>`);
+              y++;
+            }
+          }
+          while (x < m) { out.push(`<span class="diff-del">${escapeHtml(aWords[x])}</span>`); x++; }
+          while (y < n) { out.push(`<span class="diff-add">${escapeHtml(bWords[y])}</span>`); y++; }
+          blocks.push(`<p>${out.join(' ')}</p>`);
+        }
+        diffContent.innerHTML = blocks.join('');
+      }
+
+      // Render Right-Side Flags List
+      function renderFlags(flags) {
+        const filtered = state.filter === 'all' ? flags : flags.filter(f => f.type === state.filter);
+        document.getElementById('badgeFlags').textContent = flags.length;
+
+        const filterBar = document.getElementById('activeFilterBar');
+        if (state.filter !== 'all') {
+          filterBar.classList.remove('hidden');
+          const names = {
+            antithesis: 'Not X. It\'s Y.',
+            jargon: 'Clichés / Jargon',
+            filler: 'AI Fillers',
+            transition: 'Signposting',
+            emdash: 'Em-Dashes',
+            statpile: 'Stat Piles',
+            structure: 'Warm-Up / Hedge',
+            rhythm: 'Rhythm / Dense Para',
+            contraction: 'Contractions',
+            copyedit: 'Copyedit Hygiene',
+            audit: 'AI Line-Editor Notes'
+          };
+          document.getElementById('activeFilterName').textContent = names[state.filter] || state.filter;
+        } else {
+          filterBar.classList.add('hidden');
+        }
+
+        if (filtered.length === 0) {
+          flagsList.innerHTML = `
+            <div class="text-center py-8 px-4">
+              <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-teal-50 text-teal-700 mb-2">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="text-sm font-semibold text-[#14191F]">Clean in this category</div>
+              <p class="text-xs text-stone-500 mt-1">No flagged patterns found here.</p>
+            </div>`;
+          return;
+        }
+
+        const pillStyles = {
+          antithesis: 'bg-amber-100 text-amber-900',
+          jargon: 'bg-red-100 text-red-900',
+          filler: 'bg-indigo-100 text-indigo-900',
+          transition: 'bg-pink-100 text-pink-900',
+          emdash: 'bg-teal-100 text-teal-900',
+          statpile: 'bg-sky-100 text-sky-900',
+          structure: 'bg-orange-100 text-orange-900',
+          rhythm: 'bg-purple-100 text-purple-900',
+          contraction: 'bg-lime-100 text-lime-900',
+          copyedit: 'bg-yellow-100 text-yellow-900',
+          audit: 'bg-emerald-100 text-emerald-900'
+        };
+
+        flagsList.innerHTML = filtered.map(f => {
+          const isActive = state.activeFlagId === f.id;
+          const canAutoFix = f.fix !== null && f.fix !== undefined;
+          const fixLabel = !canAutoFix ? '' : (f.fix === '' ? 'Cut phrase' : `Replace → "${escapeHtml(f.fix.trim())}"`);
+          const snippet = f.match.length > 130 ? f.match.slice(0, 127) + '...' : f.match;
+
+          return `
+            <div data-card-flag="${f.id}" class="p-3 rounded-xl border ${isActive ? 'border-[#14191F] bg-stone-50' : 'border-[#E5E3DC] bg-white'} hover:border-stone-400 transition">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full ${pillStyles[f.type]}">${escapeHtml(f.label)}</span>
+                <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                  <button type="button" data-locate="${f.id}" class="text-[11px] font-medium text-stone-500 hover:text-[#14191F]">Locate</button>
+                  ${canAutoFix
+                    ? `<button type="button" data-apply="${f.id}" class="text-[11px] font-semibold text-teal-700 hover:text-teal-900 bg-teal-50 px-2 py-0.5 rounded-md">${fixLabel}</button>`
+                    : `<button type="button" data-manual-fix="${f.id}" class="text-[11px] font-semibold text-white bg-teal-700 hover:bg-teal-800 px-2.5 py-0.5 rounded-md transition">Edit Manually</button>
+                       <button type="button" data-ai-fix="${f.id}" class="text-[11px] font-medium text-amber-800 hover:text-amber-950 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md transition">AI</button>`
+                  }
+                </div>
+              </div>
+              <div class="text-xs font-medium text-[#14191F] editorial-font bg-stone-50 px-2.5 py-1.5 rounded-lg border border-stone-200/70 mb-1.5">"${escapeHtml(snippet)}"</div>
+              <p class="text-[11px] text-stone-600 leading-snug">${escapeHtml(f.why)}</p>
+            </div>`;
+        }).join('');
+      }
+
+      // Render Pocket 5 Checklist
+      function renderChecklist() {
+        const doneCount = POCKET5_ITEMS.filter(item => state.checklist[item.id]).length;
+        const pct = Math.round((doneCount / POCKET5_ITEMS.length) * 100);
+        document.getElementById('badgeChecklist').textContent = `${doneCount}/${POCKET5_ITEMS.length}`;
+        document.getElementById('checklistPct').textContent = `${pct}%`;
+        document.getElementById('checklistBar').style.width = `${pct}%`;
+
+        checklistItems.innerHTML = POCKET5_ITEMS.map(item => {
+          const checked = !!state.checklist[item.id];
+          return `
+            <label class="flex items-start gap-2.5 p-2.5 rounded-xl border ${checked ? 'border-teal-200 bg-teal-50/50' : 'border-[#E5E3DC] bg-white'} cursor-pointer hover:border-teal-400 transition">
+              <input type="checkbox" data-check-id="${item.id}" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded accent-teal-700 shrink-0" />
+              <div class="min-w-0">
+                <div class="text-xs font-semibold ${checked ? 'line-through text-stone-500' : 'text-[#14191F]'}">${escapeHtml(item.title)}</div>
+                <div class="text-[11px] text-stone-500 leading-snug mt-0.5">${escapeHtml(item.desc)}</div>
+              </div>
+            </label>`;
+        }).join('');
+      }
+
+      // Master Render
+      function updateAll() {
+        const res = analyzeText(state.text);
+        state.flags = res.flags;
+
+        // Stats
+        document.getElementById('statWords').textContent = `${res.wordCount} words`;
+        document.getElementById('statReadTime').textContent = `${Math.max(1, Math.ceil(res.wordCount / 220))} min read`;
+        document.getElementById('statGrade').textContent = res.wordCount > 10 ? `Grade ${res.fkGrade.toFixed(1)}` : '—';
+        document.getElementById('statAvgSent').textContent = res.wordCount > 0 ? `${res.avgSentLen.toFixed(1)} w` : '—';
+        document.getElementById('statVariety').textContent = res.varietyLabel;
+
+        // Score & Ring
+        document.getElementById('humanScoreValue').textContent = res.wordCount ? `${res.score}` : '—';
+        document.getElementById('scoreRingPct').textContent = `${res.score}%`;
+        const circ = 163.36;
+        const offset = circ - (circ * res.score) / 100;
+        const ring = document.getElementById('scoreRing');
+        ring.style.strokeDashoffset = offset;
+        ring.style.stroke = res.score >= 85 ? '#0F766E' : res.score >= 65 ? '#D97706' : '#DC2626';
+
+        const scoreLabel = document.getElementById('humanScoreLabel');
+        if (!res.wordCount) {
+          scoreLabel.textContent = 'Empty';
+          scoreLabel.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-stone-100 text-stone-600';
+        } else if (res.score >= 88) {
+          scoreLabel.textContent = 'Publish-Ready';
+          scoreLabel.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800';
+        } else if (res.score >= 72) {
+          scoreLabel.textContent = 'Almost There';
+          scoreLabel.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800';
+        } else {
+          scoreLabel.textContent = 'Needs Polish';
+          scoreLabel.className = 'text-xs font-semibold px-2 py-0.5 rounded-full bg-red-50 text-red-800';
+        }
+
+        document.getElementById('audienceFeedback').textContent = res.audienceNote;
+
+        // Metric tiles
+        document.getElementById('cntAntithesis').textContent = res.counts.antithesis;
+        document.getElementById('cntJargon').textContent = res.counts.jargon;
+        document.getElementById('cntFiller').textContent = res.counts.filler;
+        document.getElementById('cntTransition').textContent = res.counts.transition;
+        document.getElementById('cntEmdash').textContent = res.counts.emdash;
+        document.getElementById('cntStatpile').textContent = res.counts.statpile;
+        document.getElementById('cntStructure').textContent = res.counts.structure;
+        document.getElementById('cntRhythm').textContent = res.counts.rhythm;
+        document.getElementById('cntContraction').textContent = res.counts.contraction;
+        document.getElementById('cntCopyedit').textContent = res.counts.copyedit;
+        document.getElementById('cntAudit').textContent = res.counts.audit;
+        document.getElementById('humanEditsBadge').textContent = `Human edits: ${state.humanEdits}`;
+        document.getElementById('cntTotal').textContent = res.flags.length;
+
+        const emStatus = document.getElementById('emdashStatus');
+        if (res.counts.emdash === 0) {
+          emStatus.textContent = 'Clean (0)';
+          emStatus.className = 'text-teal-700';
+        } else if (res.counts.emdash <= 4) {
+          emStatus.textContent = `Healthy (${res.counts.emdash})`;
+          emStatus.className = 'text-teal-700';
+        } else {
+          emStatus.textContent = `Over budget (${res.counts.emdash})`;
+          emStatus.className = 'text-red-700';
+        }
+
+        document.getElementById('btnUndo').disabled = state.history.length === 0;
+
+        renderFlags(res.flags);
+        renderXray(state.text, res.flags);
+        renderDiff(state.baselineText, state.text);
+        renderChecklist();
+        persistWorkspace();
+      }
+
+      // Smart casing fix after cutting leading phrase at start of sentence
+      function preserveCapitalization(originalText, startIdx, endIdx, replacement) {
+        const before = originalText.slice(0, startIdx);
+        const after = originalText.slice(endIdx);
+        let newAfter = after;
+        if (replacement === '' && (startIdx === 0 || /[.!?\n]\s*$/.test(before))) {
+          newAfter = after.replace(/^([a-z])/, (_, c) => c.toUpperCase());
+        }
+        return before + replacement + newAfter;
+      }
+
+      function pushHistory() {
+        state.history.push(state.text);
+        if (state.history.length > 20) state.history.shift();
+      }
+
+      // Apply a single flag fix
+      function applySingleFix(flagId) {
+        const f = state.flags.find(x => x.id === flagId);
+        if (!f || f.fix === null || f.fix === undefined) return;
+        pushHistory();
+        state.text = preserveCapitalization(state.text, f.start, f.end, f.fix);
+        draftInput.value = state.text;
+        state.activeFlagId = null;
+        updateAll();
+        showToast('Fix applied');
+      }
+
+      // Auto-Humanize Pass (deterministic cleanup of all safe AI tells)
+      function runAutoHumanize() {
+        if (!state.text.trim()) {
+          showToast('Paste a draft first');
+          return;
+        }
+        pushHistory();
+        let next = state.text;
+        let changes = 0;
+
+        // Apply jargon, filler, and transition rules
+        const allRules = [...CORPORATE_CLICHES, ...FILLER_SMOOTHING, ...TEMPLATE_TRANSITIONS];
+        allRules.forEach(rule => {
+          const rx = new RegExp(rule.pattern.source, rule.pattern.flags);
+          next = next.replace(rx, (match, ...args) => {
+            const offset = args[args.length - 2];
+            changes++;
+            if (rule.fix === '' && (offset === 0 || /[.!?\n]\s*$/.test(next.slice(0, offset)))) {
+              return '__CAP_NEXT__';
+            }
+            return rule.fix;
+          });
+        });
+
+        // Resolve capitalization markers cleanly
+        next = next.replace(/__CAP_NEXT__\s*([a-zA-Z])/g, (_, ch) => ch.toUpperCase());
+        next = next.replace(/__CAP_NEXT__/g, '');
+
+        // Trim em-dashes if > 3 (convert every second em-dash to comma)
+        const emMatches = next.match(/—/g);
+        if (emMatches && emMatches.length > 3) {
+          let emIdx = 0;
+          next = next.replace(/\s*—\s*/g, m => {
+            emIdx++;
+            if (emIdx % 2 === 1) {
+              changes++;
+              return ', ';
+            }
+            return m;
+          });
+        }
+
+        // Clean up accidental double spaces
+        next = next.replace(/ {2,}/g, ' ');
+
+        if (next === state.text) {
+          state.history.pop();
+          showToast('No automatic clichés or filler left to clean');
+          return;
+        }
+
+        state.text = next;
+        draftInput.value = next;
+        setView('diff');
+        updateAll();
+        showToast(`Cleaned ${changes} AI tell${changes === 1 ? '' : 's'} — reviewing Diff`);
+      }
+
+      // View Switchers
+      function setView(view) {
+        state.view = view;
+        panelWrite.classList.toggle('hidden', view !== 'write');
+        panelXray.classList.toggle('hidden', view !== 'xray');
+        panelDiff.classList.toggle('hidden', view !== 'diff');
+
+        const tabs = [
+          { el: document.getElementById('tabWrite'), id: 'write' },
+          { el: document.getElementById('tabXray'), id: 'xray' },
+          { el: document.getElementById('tabDiff'), id: 'diff' }
+        ];
+        tabs.forEach(t => {
+          const active = t.id === view;
+          t.el.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.el.className = active
+            ? 'px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-[#14191F] shadow-sm transition'
+            : 'px-3 py-1.5 rounded-md text-xs font-medium text-stone-600 hover:text-[#14191F] transition';
+        });
+      }
+
+      function setSideTab(tab) {
+        state.sideTab = tab;
+        document.getElementById('sidePanelFlags').classList.toggle('hidden', tab !== 'flags');
+        document.getElementById('sidePanelChecklist').classList.toggle('hidden', tab !== 'checklist');
+
+        const bFlags = document.getElementById('sideTabFlags');
+        const bCheck = document.getElementById('sideTabChecklist');
+        bFlags.className = tab === 'flags'
+          ? 'flex-1 py-2.5 px-3 text-xs font-semibold text-teal-800 border-b-2 border-teal-700 bg-white transition'
+          : 'flex-1 py-2.5 px-3 text-xs font-medium text-stone-600 border-b-2 border-transparent hover:text-[#14191F] transition';
+        bCheck.className = tab === 'checklist'
+          ? 'flex-1 py-2.5 px-3 text-xs font-semibold text-teal-800 border-b-2 border-teal-700 bg-white transition'
+          : 'flex-1 py-2.5 px-3 text-xs font-medium text-stone-600 border-b-2 border-transparent hover:text-[#14191F] transition';
+      }
+
+      // Copy with fallback
+      function copyText(str) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(str).then(() => showToast('Copied clean draft to clipboard')).catch(() => fallbackCopy(str));
+        } else {
+          fallbackCopy(str);
+        }
+      }
+      function fallbackCopy(str) {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Copied clean draft to clipboard'); } catch (e) { showToast('Copy failed'); }
+        document.body.removeChild(ta);
+      }
+
+      // Hybrid Read Aloud: uses browser SpeechSynthesis when available,
+      // and automatically falls back to a paced sentence-by-sentence teleprompter
+      const raState = {
+        active: false,
+        paused: false,
+        sentences: [],
+        index: 0,
+        rate: 1.0,
+        timer: null,
+        hasVoice: typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined'
+      };
+
+      const readAloudBar = document.getElementById('readAloudBar');
+      const raSentenceBox = document.getElementById('raSentenceBox');
+      const raProgress = document.getElementById('raProgress');
+      const raModeBadge = document.getElementById('raModeBadge');
+      const raHint = document.getElementById('raHint');
+      const raPlayPause = document.getElementById('raPlayPause');
+
+      function stopReadAloud() {
+        clearTimeout(raState.timer);
+        if (raState.hasVoice) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        raState.active = false;
+        raState.paused = false;
+        state.speaking = false;
+        readAloudBar.classList.add('hidden');
+        document.getElementById('readAloudLabel').textContent = 'Read Aloud';
+      }
+
+      function stepReadAloud() {
+        clearTimeout(raState.timer);
+        if (!raState.active || raState.paused) return;
+        if (raState.index >= raState.sentences.length) {
+          showToast('Finished Read-Aloud pass');
+          stopReadAloud();
+          return;
+        }
+
+        const current = raState.sentences[raState.index];
+        raSentenceBox.textContent = current;
+        raProgress.textContent = `Sentence ${raState.index + 1} of ${raState.sentences.length}`;
+        raPlayPause.textContent = 'Pause';
+
+        const wordsInSent = current.split(/\s+/).filter(Boolean).length;
+        const fallbackMs = Math.max(1800, Math.round((wordsInSent / (2.7 * raState.rate)) * 1000) + 550);
+
+        if (raState.hasVoice) {
+          try {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(current);
+            utter.rate = raState.rate;
+            let voiceStarted = false;
+            utter.onstart = () => { voiceStarted = true; };
+            utter.onend = () => {
+              if (!raState.active || raState.paused) return;
+              raState.index++;
+              stepReadAloud();
+            };
+            utter.onerror = () => {
+              // Seamless fallback to paced teleprompter if speech engine is blocked
+              raState.hasVoice = false;
+              raModeBadge.textContent = 'Paced Teleprompter';
+              raHint.textContent = 'Voice audio is unavailable here — stepping through at speaking pace so you can read aloud.';
+              if (raState.active && !raState.paused) {
+                raState.timer = setTimeout(() => { raState.index++; stepReadAloud(); }, fallbackMs);
+              }
+            };
+            window.speechSynthesis.speak(utter);
+            // Guard: if browser silently ignores speak() without firing onstart/onerror
+            raState.timer = setTimeout(() => {
+              if (!voiceStarted && raState.active && !raState.paused) {
+                raState.hasVoice = false;
+                raModeBadge.textContent = 'Paced Teleprompter';
+                raHint.textContent = 'Voice audio is unavailable here — stepping through at speaking pace so you can read aloud.';
+                raState.timer = setTimeout(() => { raState.index++; stepReadAloud(); }, Math.max(1200, fallbackMs - 900));
+              }
+            }, 900);
+            return;
+          } catch (e) {
+            raState.hasVoice = false;
+          }
+        }
+
+        raModeBadge.textContent = 'Paced Teleprompter';
+        raHint.textContent = 'Read this line out loud—if you stumble, pause and tighten it in Write mode.';
+        raState.timer = setTimeout(() => {
+          if (!raState.active || raState.paused) return;
+          raState.index++;
+          stepReadAloud();
+        }, fallbackMs);
+      }
+
+      function toggleReadAloud() {
+        if (raState.active) {
+          stopReadAloud();
+          return;
+        }
+        if (!state.text.trim()) {
+          showToast('Nothing to read yet');
+          return;
+        }
+        const parts = state.text
+          .replace(/\n{2,}/g, '. ')
+          .split(/(?<=[.!?])\s+/)
+          .map(x => x.trim())
+          .filter(Boolean);
+        if (!parts.length) {
+          showToast('Nothing to read yet');
+          return;
+        }
+        raState.sentences = parts;
+        raState.index = 0;
+        raState.active = true;
+        raState.paused = false;
+        state.speaking = true;
+        raModeBadge.textContent = raState.hasVoice ? 'Voice + Teleprompter' : 'Paced Teleprompter';
+        readAloudBar.classList.remove('hidden');
+        document.getElementById('readAloudLabel').textContent = 'Stop Reading';
+        stepReadAloud();
+      }
+
+      document.getElementById('raPlayPause').addEventListener('click', () => {
+        if (!raState.active) return;
+        raState.paused = !raState.paused;
+        if (raState.paused) {
+          clearTimeout(raState.timer);
+          if (raState.hasVoice) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+          raPlayPause.textContent = 'Resume';
+        } else {
+          raPlayPause.textContent = 'Pause';
+          stepReadAloud();
+        }
+      });
+
+      document.getElementById('raPrev').addEventListener('click', () => {
+        if (!raState.active) return;
+        raState.index = Math.max(0, raState.index - 1);
+        raState.paused = false;
+        stepReadAloud();
+      });
+
+      document.getElementById('raNext').addEventListener('click', () => {
+        if (!raState.active) return;
+        raState.index = Math.min(raState.sentences.length - 1, raState.index + 1);
+        raState.paused = false;
+        stepReadAloud();
+      });
+
+      document.getElementById('raSpeed').addEventListener('change', (e) => {
+        raState.rate = parseFloat(e.target.value) || 1.0;
+        if (raState.active && !raState.paused) stepReadAloud();
+      });
+
+      document.getElementById('raClose').addEventListener('click', stopReadAloud);
+
+      // Optional Gemini API Deep Rewrite
+      async function runGeminiRewrite() {
+        const key = document.getElementById('geminiKeyInput').value.trim();
+        const strength = document.getElementById('rewriteStrength').value;
+        const errBox = document.getElementById('aiModalError');
+        const runBtn = document.getElementById('btnRunGemini');
+
+        errBox.classList.add('hidden');
+        if (!key) {
+          errBox.textContent = 'Please paste a Gemini API key first.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (!state.text.trim()) {
+          errBox.textContent = 'Your draft is empty.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        try { localStorage.setItem('mm_gemini_key', key); } catch (e) {}
+
+        runBtn.disabled = true;
+        runBtn.textContent = 'Rewriting...';
+
+        const audienceDesc = state.audience === 'balanced'
+          ? 'everyday general public readers while staying clinically accurate and respected by doctors'
+          : state.audience === 'public'
+            ? 'general public readers using plain, vivid everyday language'
+            : 'medical professionals and healthcare readers';
+
+        const systemInstruction = `You are the editor for The Medical Margin, an independent Indian medical journalism publication on Substack. Rewrite the user's draft (${strength} intensity) for ${audienceDesc}.
+Follow these strict rules:
+1. Eliminate repeated "It's not X. It's Y." two-sentence contrasts (keep at most 1 in the whole article).
+2. Remove corporate/consulting jargon and overly clever metaphors; use concrete Indian clinical reality.
+3. Cut throat-clearing openers, Americanized smoothing, and filler adverbs like "quietly" and "simply".
+4. Cut LinkedIn/self-help transitions ("One Simple Habit", "To be fair to the numbers,", "One important caution:").
+5. End bluntly and concretely—no bow-tied mic-drop endings.
+6. Keep em-dashes (—) to 3 or fewer in the entire article; use commas or full stops instead.
+7. Avoid stat piles: don't stack 4+ numbers, decimal scores, or dosage conversions into one paragraph—lead with the plain-English takeaway and keep 1–2 anchor numbers while preserving clinical accuracy.
+8. Keep the ENTIRE article intact from title to final sentence—do NOT summarize, skip sections, or cut off early. Output ONLY the complete rewritten article text with no intro or commentary.`;
+
+        try {
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemInstruction }] },
+              contents: [{ role: 'user', parts: [{ text: state.text }] }],
+              generationConfig: {
+                maxOutputTokens: 8192,
+                temperature: 0.7
+              }
+            })
+          });
+          const data = await resp.json();
+          if (!resp.ok) {
+            throw new Error(data?.error?.message || 'API request failed');
+          }
+          const candidate = data?.candidates?.[0];
+          const parts = candidate?.content?.parts || [];
+          const rewritten = parts.filter(p => p.text && !p.thought).map(p => p.text).join('').trim();
+          if (!rewritten) throw new Error('No text returned from Gemini API.');
+
+          const origWords = state.text.trim().split(/\s+/).length;
+          const newWords = rewritten.split(/\s+/).length;
+          if (candidate?.finishReason === 'MAX_TOKENS' || (origWords > 100 && newWords < origWords * 0.45)) {
+            throw new Error(`Rewrite came back truncated (${newWords} of ${origWords} words). Kept your original draft safe—try again or use AI Rewrite on individual cards.`);
+          }
+
+          pushHistory();
+          state.text = rewritten;
+          draftInput.value = state.text;
+          document.getElementById('aiModal').classList.add('hidden');
+          setView('diff');
+          updateAll();
+          showToast('Gemini deep rewrite complete — reviewing Diff');
+        } catch (err) {
+          errBox.textContent = err.message || 'Could not reach Gemini API.';
+          errBox.classList.remove('hidden');
+        } finally {
+          runBtn.disabled = false;
+          runBtn.textContent = 'Run Deep Rewrite';
+        }
+      }
+
+      // One-click Gemini rewrite for a single flagged snippet or paragraph
+      async function rewriteSingleFlag(flagId, btnEl) {
+        const f = state.flags.find(x => x.id === flagId);
+        if (!f) return;
+        const key = document.getElementById('geminiKeyInput').value.trim();
+        if (!key) {
+          document.getElementById('aiModalError').textContent = 'Paste your Gemini API key once below, then click AI Rewrite on any card.';
+          document.getElementById('aiModalError').classList.remove('hidden');
+          document.getElementById('aiModal').classList.remove('hidden');
+          return;
+        }
+        try { localStorage.setItem('mm_gemini_key', key); } catch (e) {}
+
+        const origLabel = btnEl.textContent;
+        btnEl.disabled = true;
+        btnEl.textContent = 'Fixing...';
+
+        const audienceDesc = state.audience === 'balanced'
+          ? 'both everyday general public readers and medical professionals'
+          : state.audience === 'public'
+            ? 'general public readers in plain everyday language'
+            : 'medical professionals';
+
+        const taskNote = f.type === 'statpile'
+          ? 'Simplify this stat-heavy paragraph so it flows naturally when read or heard aloud. Lead with the plain-English takeaway, keep only 1–2 anchor numbers, and preserve clinical accuracy without dropping the core finding.'
+          : `Merge or rewrite this "Not X. It's Y." pair into natural, direct medical journalism prose in one clean breath without sounding robotic or defensive.`;
+
+        const sysPrompt = `You are the editor for The Medical Margin (Indian medical journalism on Substack for ${audienceDesc}). ${taskNote} Do not use em-dashes or corporate clichés. Return ONLY the rewritten replacement text—no quotes, no explanation.`;
+
+        try {
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: sysPrompt }] },
+              contents: [{ role: 'user', parts: [{ text: f.match }] }],
+              generationConfig: {
+                maxOutputTokens: 1024,
+                temperature: 0.7
+              }
+            })
+          });
+          const data = await resp.json();
+          if (!resp.ok) throw new Error(data?.error?.message || 'Gemini API error');
+          const parts = data?.candidates?.[0]?.content?.parts || [];
+          const rewritten = parts.filter(p => p.text && !p.thought).map(p => p.text).join('').trim();
+          if (!rewritten) throw new Error('Empty response from Gemini API');
+
+          pushHistory();
+          state.text = state.text.slice(0, f.start) + rewritten + state.text.slice(f.end);
+          draftInput.value = state.text;
+          state.activeFlagId = null;
+          setView('diff');
+          updateAll();
+          showToast('Paragraph rewritten — check Diff View');
+        } catch (err) {
+          showToast(err.message || 'Could not reach Gemini API');
+          btnEl.disabled = false;
+          btnEl.textContent = origLabel;
+        }
+      }
+
+      // Event Listeners
+      draftInput.addEventListener('input', () => {
+        state.text = draftInput.value;
+        updateAll();
+      });
+
+      document.getElementById('tabWrite').addEventListener('click', () => setView('write'));
+      document.getElementById('tabXray').addEventListener('click', () => setView('xray'));
+      document.getElementById('tabDiff').addEventListener('click', () => setView('diff'));
+
+      document.getElementById('sideTabFlags').addEventListener('click', () => setSideTab('flags'));
+      document.getElementById('sideTabChecklist').addEventListener('click', () => setSideTab('checklist'));
+
+      document.getElementById('btnAutoHumanize').addEventListener('click', runAutoHumanize);
+      document.getElementById('btnReadAloud').addEventListener('click', toggleReadAloud);
+      document.getElementById('btnCopyExport').addEventListener('click', () => copyText(state.text));
+
+      document.getElementById('btnUndo').addEventListener('click', () => {
+        if (!state.history.length) return;
+        state.text = state.history.pop();
+        draftInput.value = state.text;
+        updateAll();
+        showToast('Reverted last change');
+      });
+
+      document.getElementById('btnLoadSample').addEventListener('click', () => {
+        pushHistory();
+        state.text = SAMPLE_DRAFT;
+        state.baselineText = SAMPLE_DRAFT;
+        draftInput.value = SAMPLE_DRAFT;
+        updateAll();
+        showToast('Loaded Steroids sample draft');
+      });
+
+      document.getElementById('btnClear').addEventListener('click', () => {
+        if (!state.text) return;
+        pushHistory();
+        state.text = '';
+        state.baselineText = '';
+        draftInput.value = '';
+        updateAll();
+        showToast('Editor cleared');
+      });
+
+      document.getElementById('btnResetSnapshot').addEventListener('click', () => {
+        state.baselineText = state.text;
+        updateAll();
+        showToast('Baseline updated to current draft');
+      });
+
+      document.getElementById('btnTrimEmdashes').addEventListener('click', () => {
+        const count = (state.text.match(/—/g) || []).length;
+        if (count === 0) {
+          showToast('No em-dashes found');
+          return;
+        }
+        pushHistory();
+        state.text = state.text.replace(/\s*—\s*/g, ', ');
+        draftInput.value = state.text;
+        updateAll();
+        showToast(`Replaced ${count} em-dash${count === 1 ? '' : 'es'} with commas`);
+      });
+
+      document.getElementById('btnDownloadMd').addEventListener('click', () => {
+        const blob = new Blob([state.text], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'medical-margin-draft.md';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded medical-margin-draft.md');
+      });
+
+      document.getElementById('fileUpload').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          pushHistory();
+          state.text = String(reader.result || '');
+          state.baselineText = state.text;
+          draftInput.value = state.text;
+          updateAll();
+          showToast(`Loaded ${file.name}`);
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Audience toggle buttons
+      document.querySelectorAll('.audience-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.audience = btn.dataset.audience;
+          document.querySelectorAll('.audience-btn').forEach(b => {
+            const active = b.dataset.audience === state.audience;
+            b.className = active
+              ? 'audience-btn px-2.5 py-1 rounded-full font-semibold bg-teal-700 text-white transition'
+              : 'audience-btn px-2.5 py-1 rounded-full font-medium bg-stone-100 text-stone-600 hover:bg-stone-200 transition';
+          });
+          updateAll();
+        });
+      });
+
+      // Metric tile filters
+      document.querySelectorAll('.metric-tile').forEach(tile => {
+        tile.addEventListener('click', () => {
+          state.filter = tile.dataset.filter;
+          setSideTab('flags');
+          updateAll();
+        });
+      });
+
+      document.getElementById('btnClearFilter').addEventListener('click', () => {
+        state.filter = 'all';
+        updateAll();
+      });
+
+      // Delegate clicks in Flags List
+      flagsList.addEventListener('click', (e) => {
+        const applyBtn = e.target.closest('[data-apply]');
+        if (applyBtn) {
+          applySingleFix(applyBtn.dataset.apply);
+          return;
+        }
+        const manualBtn = e.target.closest('[data-manual-fix]');
+        if (manualBtn) {
+          openManualEdit(manualBtn.dataset.manualFix);
+          return;
+        }
+        const aiFixBtn = e.target.closest('[data-ai-fix]');
+        if (aiFixBtn) {
+          rewriteSingleFlag(aiFixBtn.dataset.aiFix, aiFixBtn);
+          return;
+        }
+        const locateBtn = e.target.closest('[data-locate]');
+        if (locateBtn) {
+          const fid = locateBtn.dataset.locate;
+          state.activeFlagId = fid;
+          setView('xray');
+          updateAll();
+          const mark = xrayContent.querySelector(`[data-flag-id="${fid}"]`);
+          if (mark) mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+
+      // Human-First Manual Edit Modal logic
+      const manualModal = document.getElementById('manualModal');
+      const manualOriginal = document.getElementById('manualOriginal');
+      const manualCoachTip = document.getElementById('manualCoachTip');
+      const manualBadge = document.getElementById('manualBadge');
+      const manualInput = document.getElementById('manualInput');
+
+      function openManualEdit(flagId) {
+        const f = state.flags.find(x => x.id === flagId);
+        if (!f) return;
+        state.manualFlagId = flagId;
+        manualBadge.textContent = f.label;
+        manualOriginal.textContent = `[[ ${f.match} ]]`;
+        manualCoachTip.textContent = f.why;
+        manualInput.value = f.match;
+        manualModal.classList.remove('hidden');
+        manualInput.focus();
+      }
+
+      document.getElementById('btnCloseManual').addEventListener('click', () => manualModal.classList.add('hidden'));
+      document.getElementById('btnCancelManual').addEventListener('click', () => manualModal.classList.add('hidden'));
+      manualModal.addEventListener('click', (e) => { if (e.target === manualModal) manualModal.classList.add('hidden'); });
+
+      document.getElementById('btnManualClearFresh').addEventListener('click', () => {
+        manualInput.value = '';
+        manualInput.focus();
+      });
+
+      document.getElementById('btnSaveManual').addEventListener('click', () => {
+        const f = state.flags.find(x => x.id === state.manualFlagId);
+        if (!f) { manualModal.classList.add('hidden'); return; }
+        const replacement = manualInput.value.trim();
+        pushHistory();
+        state.text = state.text.slice(0, f.start) + replacement + state.text.slice(f.end);
+        draftInput.value = state.text;
+        state.humanEdits++;
+        state.manualFlagId = null;
+        manualModal.classList.add('hidden');
+        updateAll();
+        showToast('Saved your human rewrite!');
+      });
+
+      document.getElementById('btnManualFallbackAi').addEventListener('click', () => {
+        const fid = state.manualFlagId;
+        manualModal.classList.add('hidden');
+        if (!fid) return;
+        const aiBtn = flagsList.querySelector(`[data-ai-fix="${fid}"]`) || document.createElement('button');
+        rewriteSingleFlag(fid, aiBtn);
+      });
+
+      document.getElementById('chkBrackets').addEventListener('change', (e) => {
+        state.showBrackets = e.target.checked;
+        renderXray(state.text, state.flags);
+      });
+
+      // Delegate clicks in X-Ray highlights: clicking a [[ bracketed ]] zone opens Manual Human Rewrite
+      xrayContent.addEventListener('click', (e) => {
+        const mark = e.target.closest('[data-flag-id]');
+        if (!mark) return;
+        state.activeFlagId = mark.dataset.flagId;
+        openManualEdit(state.activeFlagId);
+      });
+
+      // Delegate checklist changes
+      checklistItems.addEventListener('change', (e) => {
+        const cb = e.target.closest('[data-check-id]');
+        if (!cb) return;
+        state.checklist[cb.dataset.checkId] = cb.checked;
+        try { localStorage.setItem('mm_pocket5_checklist', JSON.stringify(state.checklist)); } catch (err) {}
+        renderChecklist();
+      });
+
+      // Modal controls
+      const aiModal = document.getElementById('aiModal');
+      document.getElementById('btnAiModal').addEventListener('click', () => aiModal.classList.remove('hidden'));
+      document.getElementById('btnAiModalMobile').addEventListener('click', () => aiModal.classList.remove('hidden'));
+      document.getElementById('btnCloseAiModal').addEventListener('click', () => aiModal.classList.add('hidden'));
+      document.getElementById('btnCancelAiModal').addEventListener('click', () => aiModal.classList.add('hidden'));
+      // Gemini Line-Editor Audit (Audit Only — never rewrites the draft!)
+      async function runLineEditorAudit() {
+        const key = document.getElementById('geminiKeyInput').value.trim();
+        const errBox = document.getElementById('aiModalError');
+        const auditBtn = document.getElementById('btnRunAudit');
+
+        errBox.classList.add('hidden');
+        if (!key) {
+          errBox.textContent = 'Please paste a Gemini API key first.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (!state.text.trim()) {
+          errBox.textContent = 'Your draft is empty.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        try { localStorage.setItem('mm_gemini_key', key); } catch (e) {}
+
+        auditBtn.disabled = true;
+        auditBtn.textContent = 'Auditing...';
+
+        const sysPrompt = `You are a sharp human line-editor for an independent Indian medical journalism Substack (audience: general public + doctors).
+DO NOT rewrite the article. Instead, return a JSON array of up to 8 pinpoint editorial notes pointing out exact spots that still sound like AI or need tightening.
+Look specifically for:
+- Symmetrical "not X, but Y" or "do not X; instead, Y" phrasing
+- Rhetorical AI pivots ("Now imagine...", "far from harmless") or stiff verbs ("disrupt sleep" -> "wreck sleep")
+- Overstuffed paragraphs that jump between two separate ideas and need splitting
+- Generic phrasing where a concrete Indian clinical/everyday detail would anchor the voice
+- Copyediting typos or awkward transitions
+Return ONLY valid JSON: [{"quote": "EXACT verbatim substring from the draft (15-160 chars)", "category": "2-3 word label", "issue": "Why it feels AI/stiff (1 short sentence)", "tip": "Concrete suggestion so the human author can rewrite it themselves (1 short sentence)"}]`;
+
+        try {
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: sysPrompt }] },
+              contents: [{ role: 'user', parts: [{ text: state.text }] }],
+              generationConfig: {
+                maxOutputTokens: 2048,
+                temperature: 0.4,
+                responseMimeType: 'application/json'
+              }
+            })
+          });
+          const data = await resp.json();
+          if (!resp.ok) throw new Error(data?.error?.message || 'Gemini API error');
+          const parts = data?.candidates?.[0]?.content?.parts || [];
+          const raw = parts.filter(p => p.text && !p.thought).map(p => p.text).join('').trim();
+          const cleaned = raw.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
+          const parsed = JSON.parse(cleaned);
+          if (!Array.isArray(parsed)) throw new Error('Unexpected audit response format.');
+
+          state.auditNotes = parsed.filter(item => item && typeof item.quote === 'string' && state.text.includes(item.quote));
+          document.getElementById('aiModal').classList.add('hidden');
+          state.filter = 'audit';
+          setSideTab('flags');
+          setView('xray');
+          updateAll();
+          showToast(`Line-Editor found ${state.auditNotes.length} spots — click any [[ bracket ]] to edit yourself`);
+        } catch (err) {
+          errBox.textContent = err.message || 'Could not complete Line-Editor Audit.';
+          errBox.classList.remove('hidden');
+        } finally {
+          auditBtn.disabled = false;
+          auditBtn.textContent = 'Run Line-Editor Audit';
+        }
+      }
+
+      document.getElementById('btnRunAudit').addEventListener('click', runLineEditorAudit);
+      document.getElementById('btnRunGemini').addEventListener('click', runGeminiRewrite);
+      document.getElementById('btnSaveKeyOnly').addEventListener('click', () => {
+        const key = document.getElementById('geminiKeyInput').value.trim();
+        if (!key) {
+          document.getElementById('aiModalError').textContent = 'Paste a Gemini API key first.';
+          document.getElementById('aiModalError').classList.remove('hidden');
+          return;
+        }
+        try { localStorage.setItem('mm_gemini_key', key); } catch (e) {}
+        document.getElementById('aiModalError').classList.add('hidden');
+        aiModal.classList.add('hidden');
+        showToast('Gemini API key saved — click AI Rewrite on any card');
+      });
+      aiModal.addEventListener('click', (e) => {
+        if (e.target === aiModal) aiModal.classList.add('hidden');
+      });
+
+      // Initialize
+      draftInput.value = state.text;
+      updateAll();
+    })();
+  </script>
+</body>
+</html>
