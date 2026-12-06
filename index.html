@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Medical Margin — Editorial Humanizer</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <meta name="theme-color" content="#14191F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -2081,6 +2083,11 @@ Return ONLY valid JSON: [{"quote": "EXACT verbatim substring from the draft (15-
         if (e.target === aiModal) aiModal.classList.add('hidden');
       });
 
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          try { navigator.serviceWorker.register('./sw.js'); } catch (e) {}
+        });
+      }
       // Initialize
       draftInput.value = state.text;
       updateAll();

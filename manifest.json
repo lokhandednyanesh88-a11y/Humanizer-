@@ -1,0 +1,24 @@
+{
+  "name": "The Medical Margin \u2014 Humanizer",
+  "short_name": "Medical Margin",
+  "description": "Human-first editorial humanizer and line-editor for The Medical Margin.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAFAF7",
+  "theme_color": "#14191F",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
